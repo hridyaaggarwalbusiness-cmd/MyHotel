@@ -24,12 +24,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GM_RESORTS_HANUMANGARH }}
-          channelId: live
-          projectId: gm-resorts-hanumangarh
+        run: npx firebase-tools deploy --only hosting --token "${{ secrets.FIREBASE_TOKEN }}" --project gm-resorts-hanumangarh --non-interactive
 
   deploy-admin-site:
     runs-on: ubuntu-latest
@@ -50,11 +45,5 @@ jobs:
         run: npm run build
 
       - name: Deploy admin to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GM_RESORTS_HANUMANGARH }}
-          channelId: live
-          projectId: gm-resorts-hanumangarh
-          target: gm-resorts-admin
-          entryPoint: ./admin
+        working-directory: admin
+        run: npx firebase-tools deploy --only hosting --token "${{ secrets.FIREBASE_TOKEN }}" --project gm-resorts-hanumangarh --non-interactive
