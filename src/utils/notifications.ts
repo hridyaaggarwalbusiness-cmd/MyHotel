@@ -89,7 +89,9 @@ export async function requestFCMToken(): Promise<string | null> {
     const permission = await Notification.requestPermission()
     if (permission !== 'granted') { console.warn('[FCM] Notification permission denied'); return null }
     const messaging = getMessaging(app)
-    const token = await getToken(messaging, { vapidKey: VAPID_KEY })
+    const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+    await navigator.serviceWorker.ready
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg })
     if (!token) { console.error('[FCM] getToken returned empty'); return null }
     onMessage(messaging, (payload) => {
       const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'

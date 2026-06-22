@@ -90,7 +90,12 @@ export async function getFreshFCMToken(forceRenew = false): Promise<string | nul
     if (forceRenew) {
       try { await deleteToken(messaging) } catch { /* no existing token — fine */ }
     }
-    const token = await getToken(messaging, { vapidKey: VAPID_KEY })
+    // Explicitly register SW and wait for it to be ready, then pass it to getToken.
+    // This ensures the push subscription is tied to our firebase-messaging-sw.js,
+    // not some stale or default registration.
+    const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+    await navigator.serviceWorker.ready
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg })
     return token || null
   } catch (e) {
     console.error('[FCM] getFreshFCMToken error:', e)
@@ -105,7 +110,9 @@ export async function setupAdminNotifications(): Promise<void> {
     const permission = await Notification.requestPermission()
     if (permission !== 'granted') return
     const messaging = getMessaging(app)
-    const token = await getToken(messaging, { vapidKey: VAPID_KEY })
+    const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+    await navigator.serviceWorker.ready
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg })
     if (!token) { console.error('[FCM] getToken returned empty'); return }
     await setDoc(doc(db, 'adminConfig', 'fcm'), { token }, { merge: true })
     console.log('[FCM] Admin notifications set up, token saved')
