@@ -72,9 +72,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-18 py-3">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-gold-500 flex items-center justify-center font-display text-white text-xl font-bold">
-              G
-            </div>
+            <img
+              src="https://tse1.mm.bing.net/th/id/OIP.ejxv3qFrltXjMA4y1f8M7gHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="GM Resorts Logo"
+              className="w-10 h-10 object-contain"
+            />
             <div>
               <p className={`font-display text-lg font-semibold leading-tight transition-colors ${textColor}`}>
                 GM Resorts
