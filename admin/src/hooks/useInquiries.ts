@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore'
 import { db } from '@/firebase/config'
+import toast from 'react-hot-toast'
 
 export interface Inquiry {
   id: string
@@ -30,12 +31,31 @@ export function useInquiries(): InquiriesState {
   const [inquiries, setInquiries] = useState<Inquiry[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const initialLoad = useRef(true)
 
   useEffect(() => {
     const q = query(collection(db, 'inquiries'), orderBy('createdAt', 'desc'))
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
+        if (!initialLoad.current) {
+          snapshot.docChanges().forEach((change) => {
+            if (change.type === 'added') {
+              const d = change.doc.data()
+              const name = (d.fullName as string) ?? 'Someone'
+              const room = (d.roomCategory as string) ?? 'a room'
+              toast(`New inquiry from ${name} — ${room}`, { duration: 10000, icon: '🔔' })
+              if (Notification.permission === 'granted') {
+                new Notification('New Inquiry Received!', {
+                  body: `${name} — ${room}`,
+                  icon: '/favicon.svg',
+                  tag: 'inquiry-' + change.doc.id,
+                })
+              }
+            }
+          })
+        }
+        initialLoad.current = false
         const data = snapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),

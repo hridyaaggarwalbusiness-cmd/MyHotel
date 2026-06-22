@@ -3,8 +3,10 @@ import { useEffect } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import EditModeOverlay from '@/components/EditModeOverlay'
+import { useInquiryStatus } from '@/hooks/useInquiryStatus'
 
 export default function MainLayout() {
+  useInquiryStatus()
   const { pathname } = useLocation()
 
   useEffect(() => {
