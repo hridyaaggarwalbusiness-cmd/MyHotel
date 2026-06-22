@@ -1,6 +1,9 @@
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js')
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js')
 
+self.addEventListener('install', () => self.skipWaiting())
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
+
 firebase.initializeApp({
   apiKey: 'AIzaSyDlzTOW94NVohQMlboRoS9V7dDkEKwNLOw',
   authDomain: 'gm-resorts-hanumangarh.firebaseapp.com',
