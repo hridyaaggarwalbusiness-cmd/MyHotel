@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { doc, getDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc } from 'firebase/firestore'
 import toast from 'react-hot-toast'
 import { db } from '@/firebase/config'
 import { useInquiries } from '@/hooks/useInquiries'
 import { useRooms } from '@/hooks/useRooms'
 import { useGallery } from '@/hooks/useGallery'
 import { seedInitialData } from '@/services/seedService'
-import { setupAdminNotifications, sendFCMPush } from '@/utils/notifications'
+import { setupAdminNotifications, sendFCMPush, getFreshFCMToken } from '@/utils/notifications'
 import {
   ClipboardList,
   BedDouble,
@@ -44,14 +44,44 @@ export default function Dashboard() {
   async function handleTestPush() {
     setTestingPush(true)
     try {
-      const snap = await getDoc(doc(db, 'adminConfig', 'fcm'))
-      const token = snap.data()?.token as string | undefined
-      if (!token) {
-        toast.error('No FCM token saved. Open admin app first to register notifications.')
+      // 1. Verify Notification API works at all
+      if (Notification.permission !== 'granted') {
+        toast.error('Notification permission is not granted in this browser.')
         return
       }
-      await sendFCMPush(token, 'Test Notification', 'FCM pipeline is working! ✓')
-      toast.success('Test push sent — check for a notification on this device.')
+
+      // 2. Check service worker registration
+      const regs = await navigator.serviceWorker.getRegistrations()
+      const swReg = regs.find(r => r.active?.scriptURL.includes('firebase-messaging-sw'))
+      if (!swReg) {
+        toast.error('FCM service worker not registered. Try refreshing the page.')
+        return
+      }
+
+      // 3. Get a fresh token directly (bypasses stale Firestore value)
+      const freshToken = await getFreshFCMToken()
+      if (!freshToken) {
+        toast.error('Could not get FCM token. Check browser console.')
+        return
+      }
+
+      // 4. Compare with stored token and update if different
+      const snap = await getDoc(doc(db, 'adminConfig', 'fcm'))
+      const storedToken = snap.data()?.token as string | undefined
+      const tail = (t: string) => t.slice(-8)
+      if (freshToken !== storedToken) {
+        toast(`Token refreshed (was …${tail(storedToken ?? '???')}, now …${tail(freshToken)})`, { duration: 4000 })
+        await setDoc(doc(db, 'adminConfig', 'fcm'), { token: freshToken }, { merge: true })
+      } else {
+        toast(`Token OK (…${tail(freshToken)})`, { duration: 2000 })
+      }
+
+      // 5. Send push to the fresh token
+      await sendFCMPush(freshToken, 'Test Notification', 'FCM pipeline is working!')
+      toast.success('Push sent via FCM API — a notification should appear shortly.')
+
+      // 6. Also fire a direct browser notification as a sanity check
+      new Notification('Direct test', { body: 'If you see this but not the FCM one, push delivery is the issue.', icon: '/favicon.svg' })
     } catch (e) {
       console.error('[FCM] handleTestPush error:', e)
       toast.error('Test failed: ' + String(e))

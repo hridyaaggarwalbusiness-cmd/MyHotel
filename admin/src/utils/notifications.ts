@@ -83,6 +83,18 @@ async function getOAuthToken(): Promise<string | null> {
   }
 }
 
+export async function getFreshFCMToken(): Promise<string | null> {
+  if (!VAPID_KEY) { console.error('[FCM] VAPID key missing'); return null }
+  try {
+    const messaging = getMessaging(app)
+    const token = await getToken(messaging, { vapidKey: VAPID_KEY })
+    return token || null
+  } catch (e) {
+    console.error('[FCM] getFreshFCMToken error:', e)
+    return null
+  }
+}
+
 export async function setupAdminNotifications(): Promise<void> {
   if (!('Notification' in window)) return
   if (!VAPID_KEY) { console.error('[FCM] VAPID key missing'); return }
@@ -107,12 +119,12 @@ export async function setupAdminNotifications(): Promise<void> {
   }
 }
 
-export async function sendFCMPush(token: string, title: string, body: string): Promise<void> {
-  if (!sa)    { console.error('[FCM] sendFCMPush: no service account'); return }
-  if (!token) { console.error('[FCM] sendFCMPush: no FCM token');       return }
+export async function sendFCMPush(token: string, title: string, body: string): Promise<boolean> {
+  if (!sa)    { console.error('[FCM] sendFCMPush: no service account'); return false }
+  if (!token) { console.error('[FCM] sendFCMPush: no FCM token');       return false }
   try {
     const accessToken = await getOAuthToken()
-    if (!accessToken) return
+    if (!accessToken) return false
     const res = await fetch(
       `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
       {
@@ -121,9 +133,15 @@ export async function sendFCMPush(token: string, title: string, body: string): P
         body: JSON.stringify({ message: { token, notification: { title, body } } }),
       }
     )
-    if (!res.ok) console.error('[FCM] sendFCMPush API error:', await res.text())
-    else console.log('[FCM] Push sent:', title)
+    if (!res.ok) {
+      const errText = await res.text()
+      console.error('[FCM] sendFCMPush API error:', errText)
+      throw new Error(errText)
+    }
+    console.log('[FCM] Push sent:', title)
+    return true
   } catch (e) {
     console.error('[FCM] sendFCMPush error:', e)
+    throw e
   }
 }
