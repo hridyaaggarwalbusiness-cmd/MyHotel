@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { doc, getDoc } from 'firebase/firestore'
+import toast from 'react-hot-toast'
+import { db } from '@/firebase/config'
 import { useInquiries } from '@/hooks/useInquiries'
 import { useRooms } from '@/hooks/useRooms'
 import { useGallery } from '@/hooks/useGallery'
 import { seedInitialData } from '@/services/seedService'
-import { setupAdminNotifications } from '@/utils/notifications'
+import { setupAdminNotifications, sendFCMPush } from '@/utils/notifications'
 import {
   ClipboardList,
   BedDouble,
@@ -15,6 +18,7 @@ import {
   TrendingUp,
   ArrowRight,
   RefreshCw,
+  Bell,
 } from 'lucide-react'
 
 function formatDate(ts: { seconds: number; nanoseconds: number } | string | undefined): string {
@@ -35,6 +39,26 @@ export default function Dashboard() {
   const { images, loading: galleryLoading } = useGallery()
   const [seeded, setSeeded] = useState(false)
   const [seeding, setSeeding] = useState(false)
+  const [testingPush, setTestingPush] = useState(false)
+
+  async function handleTestPush() {
+    setTestingPush(true)
+    try {
+      const snap = await getDoc(doc(db, 'adminConfig', 'fcm'))
+      const token = snap.data()?.token as string | undefined
+      if (!token) {
+        toast.error('No FCM token saved. Open admin app first to register notifications.')
+        return
+      }
+      await sendFCMPush(token, 'Test Notification', 'FCM pipeline is working! ✓')
+      toast.success('Test push sent — check for a notification on this device.')
+    } catch (e) {
+      console.error('[FCM] handleTestPush error:', e)
+      toast.error('Test failed: ' + String(e))
+    } finally {
+      setTestingPush(false)
+    }
+  }
 
   useEffect(() => {
     setupAdminNotifications().catch(() => {})
@@ -116,12 +140,23 @@ export default function Dashboard() {
           <h2 className="text-xl font-bold text-gray-900">Welcome back</h2>
           <p className="text-gray-500 text-sm mt-0.5">Here's what's happening at GM Resorts today.</p>
         </div>
-        {(seeding || isLoading) && (
-          <div className="flex items-center gap-2 text-gold-600 text-sm">
-            <RefreshCw size={14} className="animate-spin" />
-            <span>{seeding ? 'Initialising data…' : 'Loading…'}</span>
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          {(seeding || isLoading) && (
+            <div className="flex items-center gap-2 text-gold-600 text-sm">
+              <RefreshCw size={14} className="animate-spin" />
+              <span>{seeding ? 'Initialising data…' : 'Loading…'}</span>
+            </div>
+          )}
+          <button
+            onClick={handleTestPush}
+            disabled={testingPush}
+            className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:border-gray-300 transition-all disabled:opacity-50"
+            title="Send a test FCM push to this device"
+          >
+            <Bell size={13} className={testingPush ? 'animate-bounce' : ''} />
+            {testingPush ? 'Sending…' : 'Test Push'}
+          </button>
+        </div>
       </div>
 
       {/* Stats grid */}
