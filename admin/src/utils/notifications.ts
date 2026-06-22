@@ -1,5 +1,6 @@
 import { getMessaging, getToken, onMessage } from 'firebase/messaging'
 import { doc, setDoc } from 'firebase/firestore'
+import toast from 'react-hot-toast'
 import { app, db } from '@/firebase/config'
 
 const VAPID_KEY = import.meta.env.VITE_FCM_VAPID_KEY as string | undefined
@@ -12,19 +13,24 @@ interface ServiceAccount {
 }
 
 const sa: ServiceAccount | null = (() => {
-  try { return SA_B64 ? JSON.parse(atob(SA_B64)) : null } catch { return null }
+  try { return SA_B64 ? JSON.parse(atob(SA_B64)) : null } catch (e) {
+    console.error('[FCM] Failed to parse service account', e); return null
+  }
 })()
 
 let tokenCache: { value: string; expiresAt: number } | null = null
 
-function b64url(str: string): string {
-  return btoa(unescape(encodeURIComponent(str)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+function strToB64url(str: string): string {
+  const bytes = new TextEncoder().encode(str)
+  let bin = ''
+  bytes.forEach(b => { bin += String.fromCharCode(b) })
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
 }
 
-function b64urlBytes(buf: ArrayBuffer): string {
-  return btoa(String.fromCharCode(...new Uint8Array(buf)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+function bufToB64url(buf: ArrayBuffer): string {
+  let bin = ''
+  new Uint8Array(buf).forEach(b => { bin += String.fromCharCode(b) })
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
 }
 
 function pemToBuf(pem: string): ArrayBuffer {
@@ -36,12 +42,12 @@ function pemToBuf(pem: string): ArrayBuffer {
 }
 
 async function getOAuthToken(): Promise<string | null> {
-  if (!sa) return null
+  if (!sa) { console.error('[FCM] No service account loaded'); return null }
   if (tokenCache && Date.now() < tokenCache.expiresAt) return tokenCache.value
   try {
     const now = Math.floor(Date.now() / 1000)
-    const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
-    const payload = b64url(JSON.stringify({
+    const header  = strToB64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
+    const payload = strToB64url(JSON.stringify({
       iss: sa.client_email,
       scope: 'https://www.googleapis.com/auth/firebase.messaging',
       aud: 'https://oauth2.googleapis.com/token',
@@ -55,7 +61,7 @@ async function getOAuthToken(): Promise<string | null> {
       false, ['sign']
     )
     const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(unsigned))
-    const jwt = `${unsigned}.${b64urlBytes(sig)}`
+    const jwt = `${unsigned}.${bufToB64url(sig)}`
     const res = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -64,47 +70,60 @@ async function getOAuthToken(): Promise<string | null> {
         assertion: jwt,
       }),
     })
-    const data = await res.json() as { access_token?: string }
-    if (!data.access_token) return null
+    const data = await res.json() as { access_token?: string; error?: string }
+    if (!data.access_token) {
+      console.error('[FCM] OAuth token exchange failed:', data)
+      return null
+    }
     tokenCache = { value: data.access_token, expiresAt: Date.now() + 55 * 60 * 1000 }
     return data.access_token
-  } catch {
+  } catch (e) {
+    console.error('[FCM] getOAuthToken error:', e)
     return null
   }
 }
 
 export async function setupAdminNotifications(): Promise<void> {
-  if (!('Notification' in window) || !VAPID_KEY) return
+  if (!('Notification' in window)) return
+  if (!VAPID_KEY) { console.error('[FCM] VAPID key missing'); return }
   try {
     const permission = await Notification.requestPermission()
     if (permission !== 'granted') return
     const messaging = getMessaging(app)
     const token = await getToken(messaging, { vapidKey: VAPID_KEY })
-    if (token) {
-      await setDoc(doc(db, 'adminConfig', 'fcm'), { token }, { merge: true })
-      onMessage(messaging, (payload) => {
-        const title = payload.notification?.title ?? 'GM Resorts Admin'
-        const body = payload.notification?.body ?? ''
-        if (title) new Notification(title, { body, icon: '/favicon.svg' })
-      })
-    }
-  } catch { /* silently fail */ }
+    if (!token) { console.error('[FCM] getToken returned empty'); return }
+    await setDoc(doc(db, 'adminConfig', 'fcm'), { token }, { merge: true })
+    console.log('[FCM] Admin notifications set up, token saved')
+    onMessage(messaging, (payload) => {
+      const title = payload.notification?.title ?? 'GM Resorts'
+      const body  = payload.notification?.body  ?? ''
+      if (title) {
+        toast(title + (body ? ` — ${body}` : ''), { duration: 6000, icon: '🔔' })
+        new Notification(title, { body, icon: '/favicon.svg' })
+      }
+    })
+  } catch (e) {
+    console.error('[FCM] setupAdminNotifications error:', e)
+  }
 }
 
 export async function sendFCMPush(token: string, title: string, body: string): Promise<void> {
-  if (!sa || !token) return
+  if (!sa)    { console.error('[FCM] sendFCMPush: no service account'); return }
+  if (!token) { console.error('[FCM] sendFCMPush: no FCM token');       return }
   try {
     const accessToken = await getOAuthToken()
     if (!accessToken) return
-    await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        message: { token, notification: { title, body } },
-      }),
-    })
-  } catch { /* silently fail */ }
+    const res = await fetch(
+      `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+        body: JSON.stringify({ message: { token, notification: { title, body } } }),
+      }
+    )
+    if (!res.ok) console.error('[FCM] sendFCMPush API error:', await res.text())
+    else console.log('[FCM] Push sent:', title)
+  } catch (e) {
+    console.error('[FCM] sendFCMPush error:', e)
+  }
 }
