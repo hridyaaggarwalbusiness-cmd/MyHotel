@@ -89,6 +89,17 @@ export default function Dashboard() {
   }, [])
 
   useEffect(() => {
+    if (!navigator.serviceWorker) return
+    const handler = (e: MessageEvent) => {
+      if (e.data?.type === 'FCM_PUSH_RECEIVED') {
+        toast('Push event reached service worker!', { duration: 8000, icon: '✅' })
+      }
+    }
+    navigator.serviceWorker.addEventListener('message', handler)
+    return () => navigator.serviceWorker.removeEventListener('message', handler)
+  }, [])
+
+  useEffect(() => {
     if (!seeded && !roomsLoading) {
       setSeeded(true)
       setSeeding(true)

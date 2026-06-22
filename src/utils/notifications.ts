@@ -92,9 +92,9 @@ export async function requestFCMToken(): Promise<string | null> {
     const token = await getToken(messaging, { vapidKey: VAPID_KEY })
     if (!token) { console.error('[FCM] getToken returned empty'); return null }
     onMessage(messaging, (payload) => {
-      const title = payload.notification?.title ?? 'GM Resorts'
-      const body  = payload.notification?.body  ?? ''
-      if (title) new Notification(title, { body, icon: '/favicon.svg' })
+      const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
+      const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
+      new Notification(title || 'GM Resorts', { body, icon: '/favicon.svg' })
     })
     return token
   } catch (e) {
@@ -114,7 +114,7 @@ export async function sendFCMPush(token: string, title: string, body: string): P
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ message: { token, notification: { title, body } } }),
+        body: JSON.stringify({ message: { token, data: { title, body } } }),
       }
     )
     if (!res.ok) console.error('[FCM] sendFCMPush API error:', await res.text())

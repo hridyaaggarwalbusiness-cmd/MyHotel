@@ -110,12 +110,10 @@ export async function setupAdminNotifications(): Promise<void> {
     await setDoc(doc(db, 'adminConfig', 'fcm'), { token }, { merge: true })
     console.log('[FCM] Admin notifications set up, token saved')
     onMessage(messaging, (payload) => {
-      const title = payload.notification?.title ?? 'GM Resorts'
-      const body  = payload.notification?.body  ?? ''
-      if (title) {
-        toast(title + (body ? ` — ${body}` : ''), { duration: 6000, icon: '🔔' })
-        new Notification(title, { body, icon: '/favicon.svg' })
-      }
+      const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
+      const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
+      toast((title || 'Notification') + (body ? ` — ${body}` : ''), { duration: 8000, icon: '🔔' })
+      new Notification(title || 'GM Resorts', { body, icon: '/favicon.svg' })
     })
   } catch (e) {
     console.error('[FCM] setupAdminNotifications error:', e)
@@ -133,7 +131,7 @@ export async function sendFCMPush(token: string, title: string, body: string): P
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ message: { token, notification: { title, body } } }),
+        body: JSON.stringify({ message: { token, data: { title, body } } }),
       }
     )
     if (!res.ok) {
