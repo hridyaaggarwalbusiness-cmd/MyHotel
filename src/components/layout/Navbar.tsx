@@ -75,7 +75,7 @@ export default function Navbar() {
             <img
               src="https://tse1.mm.bing.net/th/id/OIP.ejxv3qFrltXjMA4y1f8M7gHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
               alt="GM Resorts Logo"
-              className="w-10 h-10 object-contain"
+              className="w-12 h-12 object-contain"
             />
             <div>
               <p className={`font-display text-lg font-semibold leading-tight transition-colors ${textColor}`}>
