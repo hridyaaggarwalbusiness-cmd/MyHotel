@@ -51,14 +51,14 @@ export default function Contact() {
   return (
     <>
       <Helmet>
-        <title>Contact | Narang Hotel Hanumangarh</title>
-        <meta name="description" content="Get in touch with Narang Hotel, Hanumangarh. Call, email, or send us a message. We're here to help 24/7." />
+        <title>Contact | GM Resorts Hanumangarh</title>
+        <meta name="description" content="Get in touch with GM Resorts, Hanumangarh. Call, email, or send us a message. We're here to help 24/7." />
       </Helmet>
 
       <PageHero
         title="Contact Us"
         subtitle="We're here to help make your stay perfect"
-        imageUrl="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1600&q=85"
+        imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Contact"
       />
 
@@ -145,7 +145,7 @@ export default function Contact() {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Narang Hotel Map"
+                  title="GM Resorts Map"
                 />
               </div>
             </motion.div>

@@ -14,7 +14,7 @@ export default function TestimonialsSection() {
         <SectionHeader
           eyebrow="Guest Reviews"
           title="What Our Guests Say"
-          subtitle="Hear from travellers who have experienced the warmth and comfort of Narang Hotel."
+          subtitle="Hear from travellers who have experienced the luxury and warmth of GM Resorts."
           inView={inView}
         />
 

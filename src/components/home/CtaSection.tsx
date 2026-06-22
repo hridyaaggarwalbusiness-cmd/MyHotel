@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, fadeInUp } from '@/hooks/useScrollAnimation'
 import { Phone } from 'lucide-react'
-import { HOTEL_INFO } from '@/data/hotelData'
+import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
 
 export default function CtaSection() {
   const { ref, inView } = useScrollAnimation()
@@ -12,8 +12,8 @@ export default function CtaSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
-          alt="Hotel suite"
+          src={GM_IMAGES.ap2}
+          alt="GM Resorts super deluxe room"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-hotel-dark/85" />
@@ -42,7 +42,7 @@ export default function CtaSection() {
           </h2>
           <div className="w-14 h-px bg-gold-400 mx-auto mb-6" />
           <p className="text-white/70 font-sans text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-            Book your stay at Narang Hotel and enjoy premium comfort, exceptional dining, and the warm hospitality Hanumangarh is known for.
+            Book your stay at GM Resorts and enjoy premium comfort, rooftop dining, a stunning pool, and the warm hospitality Hanumangarh is known for.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

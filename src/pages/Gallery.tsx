@@ -31,14 +31,14 @@ export default function Gallery() {
   return (
     <>
       <Helmet>
-        <title>Gallery | Narang Hotel Hanumangarh</title>
-        <meta name="description" content="Explore the gallery of Narang Hotel, Hanumangarh – rooms, restaurant, conference hall, and more." />
+        <title>Gallery | GM Resorts Hanumangarh</title>
+        <meta name="description" content="Explore the gallery of GM Resorts, Hanumangarh – rooms, swimming pool, rooftop dining, banquet halls, and more." />
       </Helmet>
 
       <PageHero
         title="Photo Gallery"
-        subtitle="A visual journey through the spaces and experiences at Narang Hotel"
-        imageUrl="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=85"
+        subtitle="A visual journey through the spaces and experiences at GM Resorts"
+        imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Gallery"
       />
 
@@ -46,8 +46,8 @@ export default function Gallery() {
         <div className="max-w-7xl mx-auto px-6">
           <SectionHeader
             eyebrow="Our Gallery"
-            title="Explore Our Hotel"
-            subtitle="From elegant rooms to our vibrant restaurant and event spaces — see it all."
+            title="Explore GM Resorts"
+            subtitle="From elegant rooms to our stunning pool, rooftop dining, and event spaces — see it all."
             inView={inView}
           />
 
@@ -83,7 +83,7 @@ export default function Gallery() {
             <AnimatePresence>
               {filtered.map((img, index) => (
                 <motion.div
-                  key={img.id}
+                  key={img.url}
                   variants={scaleIn}
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -94,7 +94,7 @@ export default function Gallery() {
                   onClick={() => openLightbox(index)}
                 >
                   <img
-                    src={`https://images.unsplash.com/${img.id}?auto=format&fit=crop&w=600&q=80`}
+                    src={img.url}
                     alt={img.alt}
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
@@ -163,7 +163,7 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={`https://images.unsplash.com/${filtered[lightboxIndex].id}?auto=format&fit=crop&w=1400&q=90`}
+                src={filtered[lightboxIndex].url}
                 alt={filtered[lightboxIndex].alt}
                 className="max-h-[80vh] max-w-full mx-auto object-contain"
               />

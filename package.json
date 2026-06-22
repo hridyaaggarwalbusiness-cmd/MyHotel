@@ -1,7 +1,7 @@
 {
-  "name": "narang-hotel",
+  "name": "gm-resorts",
   "version": "1.0.0",
-  "description": "Narang Hotel & Restaurant - Premium Hotel in Hanumangarh, Rajasthan",
+  "description": "GM Resorts - Luxury 4-Star Resort in Hanumangarh, Rajasthan",
   "type": "module",
   "scripts": {
     "dev": "vite",

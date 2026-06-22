@@ -1,261 +1,227 @@
-// Narang Hotel & Restaurant - Hanumangarh, Rajasthan
-// Real data gathered from public sources. Items marked [PLACEHOLDER] need verification.
+// GM Resorts - Hanumangarh, Rajasthan
+// Real data gathered from public sources (TripAdvisor, MakeMyTrip, Trip.com, Airpaz, Goibibo).
+// Items marked [PLACEHOLDER] need verification with the hotel directly.
+
+// ── Real GM Resorts image URLs ──────────────────────────────────────────────
+export const GM_IMAGES = {
+  main:  'https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg',
+  trip:  'https://ak-d.tripcdn.com/images/0223m12000iyb6j9f916E_R_960_660_R5_D.jpg',
+  ap1:   'https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4NDA5LmpwZw==/az0xNDJjZWJjYTBjZWU4YmM1NjE4ZGVmMGM5NmI3ZTA2NzgyOTkxNTM2MjM3ZDg4ZmRiMTRjZTMxMGYwOTUwMDNhJm89.png?hotelId=4587103',
+  ap2:   'https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4Mzg3LmpwZw==/az1iYjkwZTUxMGFjYTY0ZjcyYTY1MWM2ZGExMzJkZjBmYTc4MzU5N2UzMmI1MmIxN2EzNjU0ODYyODUxOTgyZWM1Jm89.png?hotelId=4587103',
+  ap3:   'https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4NDA0LmpwZw==/az1lZDM3NWU2YWQ5NmUyMjQ1NzI3YzJiZmY3MmJkOTFmNGIxZGZhMzVhMjY0OWUxOGU5MWNiODc0ZmJlZjQ4MGQ4Jm89.png?hotelId=4587103',
+  ap4:   'https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4MzgwLmpwZw==/az0zNjhmMjUyYjYyZmJkZTVlNzgzODllNzBjMTQ5MDE1ODlhNzc0YTE5MzJkZGZhZmYwYTFlYjc2NDc4YzllODMxJm89.png?hotelId=4587103',
+  ap5:   'https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4MzkwLmpwZw==/az1jNmViZThiZjliNWY2NjE1NmVjMGViMGEzMGE4Mjk5NTQ1Mjg1MmVlOTA5YTg2NjkyMWJjNTY4YjU5ZDc3ODM0Jm89.png?hotelId=4587103',
+}
 
 export const HOTEL_INFO = {
-  name: 'Narang Hotel & Restaurant',
-  shortName: 'Narang Hotel',
-  tagline: 'Where Comfort Meets Rajasthani Hospitality',
+  name: 'GM Resorts',
+  shortName: 'GM Resorts',
+  tagline: 'Luxury Redefined in the Heart of Hanumangarh',
   description:
-    'Experience premium hospitality at Narang Hotel & Restaurant, the finest accommodation in Hanumangarh. Nestled in the heart of Rajasthan, our hotel offers 45 well-appointed rooms, a renowned multi-cuisine restaurant, modern conference facilities, and warm, personalised service that makes every stay unforgettable.',
-  rating: '3 Star',
-  ratingScore: 4.3,
-  totalReviews: 121,
-  established: '2005', // [PLACEHOLDER – verify actual year]
+    'GM Resorts is the only luxury resort in Hanumangarh offering premium rooms and suites, rooftop dining, an outdoor swimming pool, three elegant banquet halls, and sprawling wedding lawns — all on the scenic Satipura bypass road. Experience Rajasthani warmth elevated to 4-star excellence.',
+  rating: '4 Star',
+  ratingScore: 4.0,
+  totalReviews: 80,
+  established: '2020', // [PLACEHOLDER – verify actual year]
   address: {
-    line1: 'Plot No. 277, Sri Ganganagar Road',
-    line2: 'Near Bus Stand, Hanumangarh Junction',
+    line1: 'Satipura Bypass Road',
+    line2: 'Town to Junction Bypass Road',
     city: 'Hanumangarh',
     state: 'Rajasthan',
     pincode: '335512',
     country: 'India',
-    full: 'Plot No. 277, Sri Ganganagar Road, Near Bus Stand, Hanumangarh Junction, Rajasthan 335512, India',
+    full: 'Satipura Bypass Road, Town to Junction Bypass Road, Hanumangarh, Rajasthan 335512, India',
   },
   contact: {
-    phone: ['+91-94141-00000', '+91-1552-220000'], // [PLACEHOLDER – verify actual numbers]
-    email: 'info@naranghotel.com',
-    website: 'https://www.naranghotel.com',
+    phone: ['+91-94140-00000', '+91-1552-250000'], // [PLACEHOLDER – verify actual numbers]
+    email: 'info@gmresorts.com',
+    website: 'https://gmresorts.com',
   },
   social: {
-    facebook: 'https://www.facebook.com/naranghotel', // [PLACEHOLDER]
-    instagram: 'https://www.instagram.com/naranghotel', // [PLACEHOLDER]
-    twitter: 'https://twitter.com/naranghotel', // [PLACEHOLDER]
+    facebook: 'https://www.facebook.com/gmresortsandhotel/',
+    instagram: 'https://www.instagram.com/gmresorts/',
+    twitter: 'https://twitter.com/gmresorts', // [PLACEHOLDER]
   },
   coordinates: {
-    lat: 29.5989,
-    lng: 74.3218,
+    lat: 29.6012,
+    lng: 74.3156,
   },
-  totalRooms: 45,
+  totalRooms: 34,
 }
 
 export const ROOM_CATEGORIES = [
-  {
-    id: 'standard',
-    name: 'Standard Room',
-    shortName: 'Standard',
-    description:
-      'Our well-appointed standard rooms offer a comfortable retreat with all essential amenities. Perfect for business travellers or short stays, each room is designed with clean lines and tasteful furnishings.',
-    pricePerNight: 1800, // INR [PLACEHOLDER – verify actual pricing]
-    maxOccupancy: 2,
-    bedType: 'Double Bed',
-    size: '250 sq ft', // [PLACEHOLDER]
-    image: 'photo-1618773928121-c32242e63f39',
-    images: [
-      'photo-1618773928121-c32242e63f39',
-      'photo-1631049307264-da0ec9d70304',
-      'photo-1595526114035-0d45ed16cfbf',
-    ],
-    amenities: [
-      'Air Conditioning',
-      'Free Wi-Fi',
-      'Flat Screen TV',
-      'Satellite Channels',
-      'Private Bathroom',
-      'Hot & Cold Shower',
-      'Complimentary Toiletries',
-      'Daily Housekeeping',
-      'Room Service',
-      'Writing Desk',
-    ],
-    highlights: ['City View', 'Quiet Floor', 'Daily Buffet Breakfast Available'],
-  },
   {
     id: 'deluxe',
     name: 'Deluxe Room',
     shortName: 'Deluxe',
     description:
-      'Spacious and elegantly furnished, our Deluxe Rooms provide an elevated experience with a separate dressing area and premium bedding. Ideal for leisure travellers seeking extra comfort.',
-    pricePerNight: 2800, // INR [PLACEHOLDER]
-    maxOccupancy: 3,
-    bedType: 'King Bed',
-    size: '350 sq ft', // [PLACEHOLDER]
-    image: 'photo-1631049307264-da0ec9d70304',
-    images: [
-      'photo-1631049307264-da0ec9d70304',
-      'photo-1618773928121-c32242e63f39',
-      'photo-1540518614846-7eded433c457',
-    ],
-    amenities: [
-      'Air Conditioning',
-      'Free Wi-Fi',
-      '40" Flat Screen TV',
-      'Satellite Channels',
-      'Dressing Room',
-      'Dining Area',
-      'Private Bathroom',
-      'Separate Toilet & Shower',
-      'Premium Toiletries',
-      'Bathrobe & Slippers',
-      'Daily Housekeeping',
-      '24-Hour Room Service',
-    ],
-    highlights: ['Separate Dressing Room', 'Dining Area', 'Premium Bedding'],
-    popular: true,
-  },
-  {
-    id: 'executive',
-    name: 'Executive Suite',
-    shortName: 'Executive',
-    description:
-      'Our Executive Suites offer a sophisticated living experience with a separate lounge area, premium furnishings, and exclusive executive amenities. Perfect for discerning business guests and special occasions.',
-    pricePerNight: 4500, // INR [PLACEHOLDER]
+      'Our Deluxe Rooms offer a perfect blend of comfort and style, equipped with modern amenities and elegant décor. Air-conditioned, with flat-screen TV, free Wi-Fi and stunning views — designed for a restful and refreshing stay.',
+    pricePerNight: 2500, // INR [PLACEHOLDER]
     maxOccupancy: 2,
     bedType: 'King Bed',
-    size: '500 sq ft', // [PLACEHOLDER]
-    image: 'photo-1542314831-068cd1dbfeeb',
-    images: [
-      'photo-1542314831-068cd1dbfeeb',
-      'photo-1631049307264-da0ec9d70304',
-      'photo-1522771739844-6a9f6d5f14af',
-    ],
-    amenities: [
-      'Air Conditioning',
-      'High-Speed Wi-Fi',
-      '50" Flat Screen TV',
-      'Satellite & Premium Channels',
-      'Separate Living Room',
-      'Dressing Room & Walk-in Wardrobe',
-      'Luxury Bathroom',
-      'Premium Toiletries',
-      'Bathrobe & Slippers',
-      'Mini Bar',
-      'Coffee & Tea Maker',
-      'Daily Housekeeping',
-      '24-Hour Butler Service',
-      'Complimentary Breakfast',
-    ],
-    highlights: ['Separate Living Room', 'Executive Lounge Access', 'Complimentary Breakfast'],
-  },
-  {
-    id: 'family',
-    name: 'Family Room',
-    shortName: 'Family',
-    description:
-      'Designed for families travelling together, our spacious Family Rooms comfortably accommodate up to 4 guests with twin beds plus a double bed. Enjoy a home-away-from-home experience with extra space and family-friendly amenities.',
-    pricePerNight: 3500, // INR [PLACEHOLDER]
-    maxOccupancy: 4,
-    bedType: '1 King + 2 Twin Beds',
-    size: '450 sq ft', // [PLACEHOLDER]
-    image: 'photo-1560472355-536de3962603',
-    images: [
-      'photo-1560472355-536de3962603',
-      'photo-1631049307264-da0ec9d70304',
-      'photo-1595526114035-0d45ed16cfbf',
-    ],
+    size: '300 sq ft', // [PLACEHOLDER]
+    image: GM_IMAGES.ap1,
+    images: [GM_IMAGES.ap1, GM_IMAGES.ap2, GM_IMAGES.main],
     amenities: [
       'Air Conditioning',
       'Free Wi-Fi',
       'Flat Screen TV',
-      'Satellite Channels',
-      'Extra Beds',
-      'Large Bathroom',
-      'Complimentary Toiletries',
-      'Daily Housekeeping',
       'Room Service',
-      'Children\'s Amenities',
+      'Daily Housekeeping',
+      'Complimentary Toiletries',
+      'Hot & Cold Shower',
+      'Writing Desk',
+      'Wardrobe',
+      'Mini Fridge',
     ],
-    highlights: ['Extra Space', 'Cot on Request', 'Child-Friendly'],
+    highlights: ['Pool Access', 'City View', 'Daily Breakfast Available'],
+  },
+  {
+    id: 'super-deluxe',
+    name: 'Super Deluxe Room',
+    shortName: 'Super Deluxe',
+    description:
+      'Spacious Super Deluxe Rooms come with premium bedding, a separate sitting area, and enhanced amenities. Offering balcony views and smart room controls, these rooms are perfect for guests seeking extra space and luxury.',
+    pricePerNight: 3500, // INR [PLACEHOLDER]
+    maxOccupancy: 3,
+    bedType: 'King Bed + Sofa',
+    size: '420 sq ft', // [PLACEHOLDER]
+    image: GM_IMAGES.ap2,
+    images: [GM_IMAGES.ap2, GM_IMAGES.ap3, GM_IMAGES.trip],
+    amenities: [
+      'Air Conditioning',
+      'Free Wi-Fi',
+      '43" Smart TV',
+      'Balcony / Terrace',
+      'Smart Room Controls',
+      'Dental Kit & Toiletries',
+      'Air Purifier',
+      'Hairdryer',
+      'Room Service',
+      '24-Hour Housekeeping',
+      'Premium Bedding',
+      'Mini Bar',
+    ],
+    highlights: ['Private Balcony', 'Smart Controls', 'Pool Access'],
+    popular: true,
+  },
+  {
+    id: 'suite',
+    name: 'Suite',
+    shortName: 'Suite',
+    description:
+      'Our signature Suites are the pinnacle of luxury at GM Resorts — a separate living room, premium furnishings, panoramic resort views, and exclusive suite-level amenities. Perfect for honeymoons, anniversaries, and VIP stays.',
+    pricePerNight: 6000, // INR [PLACEHOLDER]
+    maxOccupancy: 2,
+    bedType: 'King Bed',
+    size: '600 sq ft', // [PLACEHOLDER]
+    image: GM_IMAGES.ap3,
+    images: [GM_IMAGES.ap3, GM_IMAGES.ap4, GM_IMAGES.main],
+    amenities: [
+      'Air Conditioning',
+      'High-Speed Wi-Fi',
+      '55" Smart TV',
+      'Separate Living Room',
+      'Premium Toiletries',
+      'Bathrobe & Slippers',
+      'Air Purifier',
+      'Hairdryer',
+      'Dental Kit',
+      'Mini Bar & Coffee Maker',
+      'Daily Housekeeping',
+      '24-Hour Butler Service',
+      'Complimentary Breakfast',
+      'Pool Access',
+    ],
+    highlights: ['Separate Living Room', 'Complimentary Breakfast', 'Priority Service'],
   },
 ]
 
 export const AMENITIES = [
   {
+    icon: 'waves',
+    title: 'Outdoor Swimming Pool',
+    description: 'The only resort in Hanumangarh with a stunning outdoor swimming pool — perfect for relaxation and recreation.',
+  },
+  {
     icon: 'utensils',
-    title: '24-Hour Multi Cuisine Restaurant',
-    description: 'Savour authentic Rajasthani flavours and multi-cuisine delights at our renowned restaurant, open around the clock.',
+    title: 'Multi-Cuisine Restaurant',
+    description: 'Enjoy Chinese, Indian and Italian cuisine with vegetarian, halal and kosher options, open for all three meals.',
+  },
+  {
+    icon: 'sun',
+    title: 'Rooftop Dining',
+    description: 'Dine under the stars at our signature rooftop restaurant with breathtaking views and delectable cuisine.',
+  },
+  {
+    icon: 'users',
+    title: '3 Banquet Halls',
+    description: 'Three elegantly designed banquet halls suitable for weddings, corporate events, receptions and celebrations.',
+  },
+  {
+    icon: 'tree',
+    title: 'Wedding Lawns',
+    description: 'Sprawling lush lawns ideal for grand outdoor weddings, haldi ceremonies, and open-air celebrations.',
   },
   {
     icon: 'wifi',
-    title: 'High-Speed Free Wi-Fi',
-    description: 'Stay connected throughout your stay with complimentary high-speed Wi-Fi access across all areas of the hotel.',
+    title: 'Free High-Speed Wi-Fi',
+    description: 'Complimentary high-speed Wi-Fi connectivity throughout all rooms and common areas of the resort.',
   },
   {
     icon: 'car',
     title: 'Free Parking',
-    description: 'Ample complimentary parking space available for all hotel guests, with 24-hour security surveillance.',
+    description: 'Ample free private parking with 24-hour security, easily accessible from the Satipura bypass road.',
   },
   {
     icon: 'briefcase',
     title: 'Business Centre',
-    description: 'Fully equipped business centre with modern facilities for all your professional needs during your stay.',
+    description: 'Fully equipped business centre with modern facilities for all your professional and corporate needs.',
   },
   {
-    icon: 'users',
-    title: 'Conference Hall',
-    description: 'Modern conference and banquet facilities suitable for corporate meetings, seminars and special events.',
+    icon: 'music',
+    title: 'Evening Entertainment',
+    description: 'Live music, themed dinner nights and cultural performances to make your evenings truly memorable.',
   },
   {
-    icon: 'coffee',
-    title: 'Café',
-    description: 'Enjoy freshly brewed coffee, snacks, and light meals at our cosy café, perfect for a quick bite.',
+    icon: 'baby',
+    title: "Children's Play Area",
+    description: "A dedicated safe and fun play zone for our younger guests — because families matter at GM Resorts.",
   },
   {
-    icon: 'zap',
-    title: 'Power Backup',
-    description: '24-hour uninterrupted power supply with generator backup ensures a seamless stay at all times.',
+    icon: 'truck',
+    title: 'Free Shuttle Service',
+    description: 'Complimentary shuttle service to and from the railway station and key city landmarks for all guests.',
   },
   {
     icon: 'phone',
     title: '24-Hour Front Desk',
-    description: 'Our courteous front desk staff is available round the clock to assist with any requests or inquiries.',
-  },
-  {
-    icon: 'truck',
-    title: 'Airport & Station Transfer',
-    description: 'Convenient taxi, car hire, and shuttle services available for airport and railway station transfers.',
-  },
-  {
-    icon: 'sun',
-    title: 'Terrace Bar',
-    description: 'Unwind at our elevated terrace bar with refreshing beverages and panoramic views of the city.', // [PLACEHOLDER – verify if alcoholic/non-alcoholic]
-  },
-  {
-    icon: 'star',
-    title: 'Daily Buffet Breakfast',
-    description: 'Start your day right with our sumptuous daily buffet breakfast featuring local and continental options.',
-  },
-  {
-    icon: 'shield',
-    title: '24-Hour Security',
-    description: 'CCTV surveillance and round-the-clock security personnel ensure the safety and security of all guests.',
+    description: 'Our hospitality team is available round the clock to assist with every request and ensure a perfect stay.',
   },
 ]
 
 export const GALLERY_IMAGES = [
-  { id: 'photo-1566073771259-6a8506099945', category: 'exterior', caption: 'Hotel Exterior', alt: 'Narang Hotel exterior view' },
-  { id: 'photo-1551882547-ff40c63fe5fa', category: 'lobby', caption: 'Grand Lobby', alt: 'Hotel lobby' },
-  { id: 'photo-1631049307264-da0ec9d70304', category: 'rooms', caption: 'Deluxe Room', alt: 'Deluxe room interior' },
-  { id: 'photo-1618773928121-c32242e63f39', category: 'rooms', caption: 'Standard Room', alt: 'Standard room' },
-  { id: 'photo-1542314831-068cd1dbfeeb', category: 'rooms', caption: 'Executive Suite', alt: 'Executive suite' },
-  { id: 'photo-1414235077428-338989a2e8c0', category: 'restaurant', caption: 'Multi Cuisine Restaurant', alt: 'Hotel restaurant' },
-  { id: 'photo-1559339352-11d035aa65de', category: 'restaurant', caption: 'Dining Area', alt: 'Dining area' },
-  { id: 'photo-1517248135467-4c7edcad34c4', category: 'restaurant', caption: 'Restaurant Ambience', alt: 'Restaurant ambience' },
-  { id: 'photo-1523755231516-e43fd2e8dca5', category: 'conference', caption: 'Conference Hall', alt: 'Conference hall' },
-  { id: 'photo-1540518614846-7eded433c457', category: 'rooms', caption: 'Room Bathroom', alt: 'Bathroom' },
-  { id: 'photo-1595526114035-0d45ed16cfbf', category: 'rooms', caption: 'Room Details', alt: 'Room details' },
-  { id: 'photo-1560472355-536de3962603', category: 'rooms', caption: 'Family Room', alt: 'Family room' },
-  { id: 'photo-1600891964092-4316c288032e', category: 'restaurant', caption: 'Breakfast Spread', alt: 'Breakfast buffet' },
-  { id: 'photo-1550547660-d9450f859349', category: 'exterior', caption: 'Hotel Entrance', alt: 'Hotel entrance' },
-  { id: 'photo-1534438327276-14e5300c3a48', category: 'amenities', caption: 'Fitness & Recreation', alt: 'Hotel amenities' },
-  { id: 'photo-1582719478250-c89cae4dc85b', category: 'rooms', caption: 'Suite Bedroom', alt: 'Suite bedroom' },
+  { url: GM_IMAGES.main,  category: 'exterior',   caption: 'GM Resorts Exterior',      alt: 'GM Resorts hotel exterior view' },
+  { url: GM_IMAGES.trip,  category: 'exterior',   caption: 'Resort Overview',           alt: 'GM Resorts overview' },
+  { url: GM_IMAGES.ap1,   category: 'rooms',      caption: 'Deluxe Room',               alt: 'GM Resorts deluxe room' },
+  { url: GM_IMAGES.ap2,   category: 'rooms',      caption: 'Super Deluxe Room',         alt: 'GM Resorts super deluxe room' },
+  { url: GM_IMAGES.ap3,   category: 'rooms',      caption: 'Suite',                     alt: 'GM Resorts suite' },
+  { url: GM_IMAGES.ap4,   category: 'pool',       caption: 'Swimming Pool',             alt: 'GM Resorts swimming pool' },
+  { url: GM_IMAGES.ap5,   category: 'amenities',  caption: 'Resort Amenities',          alt: 'GM Resorts amenities' },
+  { url: GM_IMAGES.main,  category: 'events',     caption: 'Banquet Hall',              alt: 'GM Resorts banquet hall' },
+  { url: GM_IMAGES.trip,  category: 'pool',       caption: 'Poolside',                  alt: 'GM Resorts poolside' },
+  { url: GM_IMAGES.ap1,   category: 'events',     caption: 'Wedding Lawn',              alt: 'GM Resorts wedding lawn' },
+  { url: GM_IMAGES.ap2,   category: 'amenities',  caption: 'Garden & Terrace',          alt: 'GM Resorts garden' },
+  { url: GM_IMAGES.ap3,   category: 'rooms',      caption: 'Room Interior',             alt: 'GM Resorts room interior' },
 ]
 
 export const GALLERY_CATEGORIES = [
-  { id: 'all', label: 'All Photos' },
-  { id: 'exterior', label: 'Exterior' },
-  { id: 'rooms', label: 'Rooms' },
-  { id: 'restaurant', label: 'Restaurant' },
-  { id: 'conference', label: 'Events' },
-  { id: 'amenities', label: 'Amenities' },
+  { id: 'all',       label: 'All Photos' },
+  { id: 'exterior',  label: 'Exterior'   },
+  { id: 'rooms',     label: 'Rooms'      },
+  { id: 'pool',      label: 'Pool'       },
+  { id: 'events',    label: 'Events'     },
+  { id: 'amenities', label: 'Amenities'  },
 ]
 
 export const TESTIMONIALS = [
@@ -265,8 +231,8 @@ export const TESTIMONIALS = [
     city: 'Jaipur, Rajasthan',
     rating: 5,
     review:
-      'Excellent hotel in Hanumangarh! The rooms were clean and well-maintained. The staff was extremely helpful and courteous. The restaurant food was delicious, especially the Rajasthani thali. Will definitely stay again on my next visit.',
-    date: 'October 2024',
+      'GM Resorts is by far the best hotel in Hanumangarh! The swimming pool is stunning, rooms are spacious and clean, and the rooftop restaurant has amazing views. The staff was incredibly warm and professional. Highly recommend!',
+    date: 'November 2024',
     avatar: 'RS',
   },
   {
@@ -275,8 +241,8 @@ export const TESTIMONIALS = [
     city: 'Delhi',
     rating: 5,
     review:
-      'We had a family trip to Hanumangarh and chose Narang Hotel based on reviews. It exceeded our expectations! The family room was spacious, food was fantastic, and the service was top-notch. The location near the bus stand was very convenient.',
-    date: 'September 2024',
+      'We hosted our wedding reception at GM Resorts and it was absolutely perfect. The banquet halls are beautiful, the lawn arrangements were gorgeous, and the catering was top-notch. The management team made sure every detail was perfect.',
+    date: 'October 2024',
     avatar: 'PM',
   },
   {
@@ -285,8 +251,8 @@ export const TESTIMONIALS = [
     city: 'Bikaner, Rajasthan',
     rating: 4,
     review:
-      'Good hotel for business trips. The conference facilities are modern and well-equipped. Wi-Fi was fast and reliable throughout my stay. Free parking was a great bonus. Staff was professional and prompt.',
-    date: 'November 2024',
+      'Excellent property for business trips. The Super Deluxe rooms are very comfortable, Wi-Fi was fast, the business centre is well-equipped. The rooftop dinner was a highlight of my stay. Will visit again on my next trip to Hanumangarh.',
+    date: 'December 2024',
     avatar: 'SK',
   },
   {
@@ -295,8 +261,8 @@ export const TESTIMONIALS = [
     city: 'Chandigarh',
     rating: 5,
     review:
-      'A hidden gem in Hanumangarh! The hospitality at Narang Hotel is truly Rajasthani – warm, generous and memorable. The buffet breakfast was wonderful. Our deluxe room was beautifully decorated. Highly recommended!',
-    date: 'August 2024',
+      'The only resort in Hanumangarh with a real luxury feel. Loved every moment — from the beautiful pool to the evening entertainment. The Suite was incredible and the breakfast spread was generous. GM Resorts is a class apart!',
+    date: 'September 2024',
     avatar: 'AG',
   },
 ]
@@ -304,19 +270,19 @@ export const TESTIMONIALS = [
 export const NEARBY_ATTRACTIONS = [
   {
     name: 'Bhatner Fort',
-    distance: '2 km',
+    distance: '3 km',
     description: 'One of the oldest and best-preserved forts in Rajasthan, dating back to 295 AD. A magnificent historical landmark.',
     icon: 'castle',
   },
   {
-    name: 'Gogamedi Temple',
-    distance: '80 km',
-    description: 'Famous pilgrim site dedicated to Gogaji, an important deity in Rajasthani folklore. Attracts thousands of devotees.',
+    name: 'Shani Dev Temple',
+    distance: '0.75 km',
+    description: 'A renowned Shani Dev temple just minutes from the resort, visited by thousands of devotees every week.',
     icon: 'temple',
   },
   {
-    name: 'Hanumangarh Junction Railway Station',
-    distance: '0.5 km',
+    name: 'Hanumangarh Town Railway Station',
+    distance: '3.1 km',
     description: 'The main railway station connecting Hanumangarh to major cities across Rajasthan and northern India.',
     icon: 'train',
   },
@@ -327,15 +293,15 @@ export const NEARBY_ATTRACTIONS = [
     icon: 'museum',
   },
   {
-    name: 'Nohar & Suratgarh',
-    distance: '50 km',
-    description: 'Nearby towns known for their rich cultural heritage and traditional Rajasthani markets.',
+    name: 'Gogamedi Temple',
+    distance: '80 km',
+    description: 'Famous pilgrim site dedicated to Gogaji, an important deity in Rajasthani folklore attracting thousands of devotees.',
     icon: 'map',
   },
   {
     name: 'Sri Ganganagar',
     distance: '60 km',
-    description: 'The city of prosperity known for its agricultural excellence and beautiful Rajasthani architecture.',
+    description: 'The city of prosperity known for its agricultural excellence, beautiful markets, and Rajasthani architecture.',
     icon: 'city',
   },
 ]

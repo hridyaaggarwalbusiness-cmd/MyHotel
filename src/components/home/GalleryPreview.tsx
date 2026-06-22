@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, scaleIn } from '@/hooks/useScrollAnimation'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { ArrowRight } from 'lucide-react'
+import { GM_IMAGES } from '@/data/hotelData'
 
 const previewImages = [
-  { url: 'photo-1566073771259-6a8506099945', span: 'lg:col-span-2 lg:row-span-2', height: 'h-64 lg:h-full', alt: 'Hotel exterior' },
-  { url: 'photo-1631049307264-da0ec9d70304', span: '', height: 'h-48', alt: 'Deluxe room' },
-  { url: 'photo-1414235077428-338989a2e8c0', span: '', height: 'h-48', alt: 'Restaurant' },
-  { url: 'photo-1523755231516-e43fd2e8dca5', span: 'lg:col-span-2', height: 'h-48', alt: 'Conference hall' },
+  { url: GM_IMAGES.main,  span: 'lg:col-span-2 lg:row-span-2', height: 'h-64 lg:h-full', alt: 'GM Resorts exterior' },
+  { url: GM_IMAGES.ap3,   span: '', height: 'h-48', alt: 'Suite room' },
+  { url: GM_IMAGES.ap4,   span: '', height: 'h-48', alt: 'Swimming pool' },
+  { url: GM_IMAGES.ap5,   span: 'lg:col-span-2', height: 'h-48', alt: 'Resort amenities' },
 ]
 
 export default function GalleryPreview() {
@@ -19,8 +20,8 @@ export default function GalleryPreview() {
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
           eyebrow="Our Gallery"
-          title="A Glimpse of Narang"
-          subtitle="Step inside and explore our beautiful spaces — from elegant rooms to our renowned restaurant."
+          title="A Glimpse of GM Resorts"
+          subtitle="Step inside and explore our beautiful spaces — from elegant suites to our stunning pool and rooftop dining."
           inView={inView}
         />
 
@@ -37,7 +38,7 @@ export default function GalleryPreview() {
               className={`group relative overflow-hidden ${img.span} ${img.height}`}
             >
               <img
-                src={`https://images.unsplash.com/${img.url}?auto=format&fit=crop&w=800&q=80`}
+                src={img.url}
                 alt={img.alt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

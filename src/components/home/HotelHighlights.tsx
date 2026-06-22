@@ -1,24 +1,25 @@
 import { motion } from 'framer-motion'
 import { useScrollAnimation, staggerContainer, fadeInUp } from '@/hooks/useScrollAnimation'
+import { GM_IMAGES } from '@/data/hotelData'
 
 const highlights = [
   {
-    number: '45',
+    number: '34',
     label: 'Rooms & Suites',
-    description: 'Well-appointed rooms designed for every type of traveller',
-    image: 'photo-1631049307264-da0ec9d70304',
+    description: 'Luxury rooms designed for every type of traveller — Deluxe, Super Deluxe, and Suite',
+    image: GM_IMAGES.ap1,
   },
   {
-    number: '24/7',
-    label: 'Multi-Cuisine Restaurant',
-    description: 'Authentic Rajasthani and multi-cuisine dining around the clock',
-    image: 'photo-1414235077428-338989a2e8c0',
+    number: '1',
+    label: 'Outdoor Swimming Pool',
+    description: 'The only resort in Hanumangarh with a stunning outdoor swimming pool',
+    image: GM_IMAGES.ap4,
   },
   {
-    number: '200+',
-    label: 'Event Capacity',
-    description: 'Modern conference and banquet halls for meetings and celebrations',
-    image: 'photo-1523755231516-e43fd2e8dca5',
+    number: '3',
+    label: 'Banquet Halls & Lawns',
+    description: 'Elegantly designed banquet halls and sprawling lawns for weddings and events',
+    image: GM_IMAGES.ap5,
   },
 ]
 
@@ -41,7 +42,7 @@ export default function HotelHighlights() {
               className="group relative overflow-hidden h-72"
             >
               <img
-                src={`https://images.unsplash.com/${h.image}?auto=format&fit=crop&w=800&q=80`}
+                src={h.image}
                 alt={h.label}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

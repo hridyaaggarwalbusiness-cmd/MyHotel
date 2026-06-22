@@ -73,14 +73,14 @@ export default function Navbar() {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 bg-gold-500 flex items-center justify-center font-display text-white text-xl font-bold">
-              N
+              G
             </div>
             <div>
               <p className={`font-display text-lg font-semibold leading-tight transition-colors ${textColor}`}>
-                Narang Hotel
+                GM Resorts
               </p>
               <p className="text-gold-400 text-xs font-sans tracking-widest uppercase">
-                & Restaurant
+                Hanumangarh
               </p>
             </div>
           </Link>

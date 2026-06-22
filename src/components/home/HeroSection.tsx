@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ChevronDown, MapPin, Star } from 'lucide-react'
-import { HOTEL_INFO } from '@/data/hotelData'
+import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
 
 export default function HeroSection() {
   const scrollDown = () => {
@@ -13,8 +13,8 @@ export default function HeroSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2000&q=90"
-          alt="Narang Hotel - Premium Hotel in Hanumangarh, Rajasthan"
+          src={GM_IMAGES.main}
+          alt="GM Resorts - Luxury Resort in Hanumangarh, Rajasthan"
           className="w-full h-full object-cover"
           loading="eager"
         />
@@ -26,7 +26,7 @@ export default function HeroSection() {
       <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden xl:flex flex-col items-center gap-4">
         <div className="h-24 w-px bg-gradient-to-b from-transparent via-gold-400 to-transparent" />
         <p className="writing-mode-vertical text-xs font-sans font-medium tracking-widest text-gold-400 uppercase">
-          Est. 2005
+          Est. 2020
         </p>
         <div className="h-24 w-px bg-gradient-to-b from-transparent via-gold-400 to-transparent" />
       </div>
@@ -52,7 +52,7 @@ export default function HeroSection() {
           transition={{ duration: 0.9, delay: 0.15 }}
           className="text-5xl md:text-7xl lg:text-8xl font-display text-white text-shadow-lg leading-none mb-2"
         >
-          Narang
+          GM
         </motion.h1>
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -60,7 +60,7 @@ export default function HeroSection() {
           transition={{ duration: 0.9, delay: 0.25 }}
           className="text-5xl md:text-7xl lg:text-8xl font-display text-gold-400 text-shadow-lg leading-none mb-6"
         >
-          Hotel
+          Resorts
         </motion.h1>
 
         <motion.p
@@ -100,9 +100,9 @@ export default function HeroSection() {
           className="mt-14 flex items-center justify-center gap-8 md:gap-16"
         >
           {[
-            { value: '45+', label: 'Rooms & Suites' },
-            { value: '3 ★', label: 'Star Hotel' },
-            { value: '4.3', label: 'Guest Rating' },
+            { value: '34', label: 'Rooms & Suites' },
+            { value: '4 ★', label: 'Star Resort' },
+            { value: '4.0', label: 'Guest Rating' },
           ].map(({ value, label }) => (
             <div key={label} className="text-center">
               <p className="text-2xl md:text-3xl font-display text-gold-400">{value}</p>
@@ -121,8 +121,8 @@ export default function HeroSection() {
       >
         <MapPin size={13} className="text-gold-400" />
         <div>
-          <p className="text-xs text-white font-sans font-medium">Near Bus Stand</p>
-          <p className="text-xs text-white/50 font-sans">Hanumangarh Junction</p>
+          <p className="text-xs text-white font-sans font-medium">Satipura Bypass Road</p>
+          <p className="text-xs text-white/50 font-sans">Hanumangarh, Rajasthan</p>
         </div>
       </motion.div>
 

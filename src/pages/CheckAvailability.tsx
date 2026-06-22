@@ -54,14 +54,14 @@ export default function CheckAvailability() {
   return (
     <>
       <Helmet>
-        <title>Check Availability | Narang Hotel Hanumangarh</title>
-        <meta name="description" content="Check room availability at Narang Hotel, Hanumangarh. Submit an inquiry for your stay and our team will confirm within 24 hours." />
+        <title>Check Availability | GM Resorts Hanumangarh</title>
+        <meta name="description" content="Check room availability at GM Resorts, Hanumangarh. Submit an inquiry for your stay and our team will confirm within 24 hours." />
       </Helmet>
 
       <PageHero
         title="Check Availability"
         subtitle="Submit your inquiry and our team will confirm your booking within 24 hours"
-        imageUrl="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85"
+        imageUrl="https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4Mzg3LmpwZw==/az1iYjkwZTUxMGFjYTY0ZjcyYTY1MWM2ZGExMzJkZjBmYTc4MzU5N2UzMmI1MmIxN2EzNjU0ODYyODUxOTgyZWM1Jm89.png?hotelId=4587103"
         breadcrumb="Book a Stay"
       />
 

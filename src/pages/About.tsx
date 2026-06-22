@@ -2,19 +2,19 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, fadeInUp, slideInLeft, slideInRight } from '@/hooks/useScrollAnimation'
-import { HOTEL_INFO, AMENITIES, NEARBY_ATTRACTIONS } from '@/data/hotelData'
+import { HOTEL_INFO, AMENITIES, NEARBY_ATTRACTIONS, GM_IMAGES } from '@/data/hotelData'
 import PageHero from '@/components/ui/PageHero'
 import SectionHeader from '@/components/ui/SectionHeader'
 import {
-  Utensils, Wifi, Car, Briefcase, Users, Coffee,
-  Zap, Phone, Truck, Sun, Star, Shield,
+  Utensils, Wifi, Car, Briefcase, Users,
+  Phone, Truck, Sun, Star, Waves, Trees, Music, Baby,
   MapPin, Navigation,
 } from 'lucide-react'
 
 const iconMap: Record<string, React.ElementType> = {
   utensils: Utensils, wifi: Wifi, car: Car, briefcase: Briefcase,
-  users: Users, coffee: Coffee, zap: Zap, phone: Phone,
-  truck: Truck, sun: Sun, star: Star, shield: Shield,
+  users: Users, phone: Phone, truck: Truck, sun: Sun,
+  star: Star, waves: Waves, tree: Trees, music: Music, baby: Baby,
 }
 
 export default function About() {
@@ -25,14 +25,14 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>About | Narang Hotel Hanumangarh</title>
-        <meta name="description" content="Learn about Narang Hotel & Restaurant – Hanumangarh's premier 3-star hotel. Our story, amenities, services and nearby attractions." />
+        <title>About | GM Resorts Hanumangarh</title>
+        <meta name="description" content="Learn about GM Resorts – Hanumangarh's only 4-star luxury resort. Our story, amenities, swimming pool, banquet halls, and nearby attractions." />
       </Helmet>
 
       <PageHero
-        title="About Narang Hotel"
-        subtitle="Two decades of warm hospitality in the heart of Rajasthan"
-        imageUrl="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85"
+        title="About GM Resorts"
+        subtitle="Hanumangarh's only 4-star luxury resort — where elegance meets Rajasthani warmth"
+        imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="About Us"
       />
 
@@ -47,18 +47,18 @@ export default function About() {
             >
               <p className="text-gold-500 text-xs font-sans font-semibold tracking-widest uppercase mb-4">Our Story</p>
               <h2 className="text-4xl md:text-5xl font-display text-hotel-dark leading-tight mb-6">
-                A Legacy of Hospitality
+                Luxury Redefined in Hanumangarh
               </h2>
               <div className="w-14 h-px bg-gold-500 mb-6" />
               <div className="space-y-4 text-gray-600 font-sans leading-relaxed">
                 <p>
-                  Narang Hotel & Restaurant has been a landmark of hospitality in Hanumangarh Junction since its establishment. Strategically located at Plot No. 277, Sri Ganganagar Road — just moments from the bus stand — our hotel has welcomed travellers, business guests, and families from across India and beyond.
+                  GM Resorts is the only luxury resort in Hanumangarh — a landmark of premium hospitality on the scenic Satipura Bypass Road. Since opening, we have welcomed travellers, families, wedding parties, and corporate guests with genuine Rajasthani warmth elevated to 4-star excellence.
                 </p>
                 <p>
-                  We proudly hold a 3-star rating and have consistently earned the trust and appreciation of our guests, reflected in our 4.3/5 rating across leading travel platforms. Our commitment to quality, comfort, and genuine Rajasthani warmth sets us apart.
+                  We proudly hold a 4-star rating and have consistently earned the trust and appreciation of our guests across leading travel platforms. Our commitment to quality, comfort, and attentive service sets us apart from every other property in the region.
                 </p>
                 <p>
-                  With 45 well-appointed rooms, a 24-hour multi-cuisine restaurant, modern conference facilities, and attentive service, Narang Hotel is the preferred choice for business travellers, holidaymakers, and those celebrating special occasions in the region.
+                  With 34 thoughtfully designed rooms, an outdoor swimming pool, rooftop dining, three banquet halls, and sprawling wedding lawns, GM Resorts is the preferred choice for anyone seeking a truly memorable stay in Hanumangarh.
                 </p>
               </div>
             </motion.div>
@@ -71,19 +71,19 @@ export default function About() {
             >
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80"
-                  alt="Hotel lobby"
+                  src={GM_IMAGES.ap1}
+                  alt="GM Resorts deluxe room"
                   className="h-56 w-full object-cover"
                 />
                 <img
-                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80"
-                  alt="Deluxe room"
+                  src={GM_IMAGES.ap3}
+                  alt="GM Resorts suite"
                   className="h-56 w-full object-cover"
                 />
               </div>
               <img
-                src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
-                alt="Multi cuisine restaurant"
+                src={GM_IMAGES.ap4}
+                alt="GM Resorts swimming pool"
                 className="h-48 w-full object-cover"
               />
             </motion.div>
@@ -96,10 +96,10 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: '45+', label: 'Rooms & Suites' },
-              { value: '3★', label: 'Star Rating' },
-              { value: '4.3', label: 'Guest Rating' },
-              { value: '20+', label: 'Years of Service' },
+              { value: '34', label: 'Rooms & Suites' },
+              { value: '4★', label: 'Star Rating' },
+              { value: '4.0', label: 'Guest Rating' },
+              { value: '1', label: 'Swimming Pool' },
             ].map(({ value, label }) => (
               <div key={label}>
                 <p className="text-4xl font-display text-gold-400">{value}</p>
@@ -196,7 +196,7 @@ export default function About() {
           <p className="text-gold-400 text-xs font-sans font-semibold tracking-widest uppercase mb-4">Ready to Visit?</p>
           <h2 className="text-3xl font-display text-white mb-4">Experience It Yourself</h2>
           <p className="text-white/60 font-sans text-sm mb-8">
-            Book your stay and discover why Narang Hotel is Hanumangarh's most trusted hospitality destination.
+            Book your stay and discover why GM Resorts is Hanumangarh's most trusted luxury hospitality destination.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/check-availability" className="btn-primary">Check Availability</Link>

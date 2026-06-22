@@ -12,14 +12,14 @@ const footerLinks = {
     { path: '/check-availability', label: 'Check Availability' },
   ],
   services: [
-    'Multi Cuisine Restaurant',
-    'Conference Hall',
+    'Outdoor Swimming Pool',
+    'Rooftop Dining',
+    'Banquet Halls',
+    'Wedding Lawns',
     'Business Centre',
     'Free Parking',
-    'Airport Transfer',
+    'Shuttle Service',
     'Room Service',
-    'Buffet Breakfast',
-    'Terrace Bar',
   ],
 }
 
@@ -35,15 +35,15 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-gold-500 flex items-center justify-center font-display text-white text-xl font-bold">
-                N
+                G
               </div>
               <div>
-                <p className="font-display text-lg font-semibold leading-tight">Narang Hotel</p>
-                <p className="text-gold-400 text-xs font-sans tracking-widest uppercase">& Restaurant</p>
+                <p className="font-display text-lg font-semibold leading-tight">GM Resorts</p>
+                <p className="text-gold-400 text-xs font-sans tracking-widest uppercase">Hanumangarh</p>
               </div>
             </div>
             <p className="text-white/60 text-sm font-sans leading-relaxed mb-6">
-              A premier 3-star hotel in Hanumangarh Junction, offering exceptional hospitality, fine dining, and modern amenities in the heart of Rajasthan.
+              Hanumangarh's only 4-star luxury resort, featuring an outdoor swimming pool, rooftop dining, banquet halls, and wedding lawns on the Satipura bypass road.
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -164,10 +164,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-xs text-white/40 font-sans text-center md:text-left">
-            © {currentYear} Narang Hotel & Restaurant, Hanumangarh. All rights reserved.
+            © {currentYear} GM Resorts, Hanumangarh. All rights reserved.
           </p>
           <p className="text-xs text-white/30 font-sans">
-            Plot No. 277, Sri Ganganagar Road, Near Bus Stand, Hanumangarh Junction - 335512
+            Satipura Bypass Road, Hanumangarh, Rajasthan - 335512
           </p>
         </div>
       </div>

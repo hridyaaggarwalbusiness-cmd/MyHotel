@@ -13,10 +13,10 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>Narang Hotel & Restaurant | Premier 3-Star Hotel in Hanumangarh, Rajasthan</title>
-        <meta name="description" content="Experience premium 3-star hospitality at Narang Hotel & Restaurant, Hanumangarh Junction, Rajasthan. 45 rooms, multi-cuisine restaurant, free Wi-Fi, conference hall. Book now!" />
-        <meta property="og:title" content="Narang Hotel & Restaurant | Hanumangarh, Rajasthan" />
-        <meta property="og:description" content="Premier 3-star hotel with 45 rooms, multi-cuisine restaurant, conference facilities. Near bus stand, Hanumangarh Junction." />
+        <title>GM Resorts | Luxury 4-Star Resort in Hanumangarh, Rajasthan</title>
+        <meta name="description" content="Experience 4-star luxury at GM Resorts, Hanumangarh's only luxury resort. 34 rooms, outdoor swimming pool, rooftop dining, banquet halls, wedding lawns. Book now!" />
+        <meta property="og:title" content="GM Resorts | Hanumangarh, Rajasthan" />
+        <meta property="og:description" content="Hanumangarh's only 4-star luxury resort with 34 rooms, outdoor swimming pool, rooftop dining, and wedding lawns on Satipura Bypass Road." />
       </Helmet>
 
       <HeroSection />

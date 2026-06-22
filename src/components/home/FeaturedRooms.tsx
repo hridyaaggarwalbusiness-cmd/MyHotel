@@ -14,7 +14,7 @@ export default function FeaturedRooms() {
         <SectionHeader
           eyebrow="Accommodation"
           title="Rooms & Suites"
-          subtitle="Choose from our selection of 45 thoughtfully designed rooms and suites, each offering a perfect blend of comfort, style, and modern amenities."
+          subtitle="Choose from our selection of 34 thoughtfully designed rooms and suites, each offering a perfect blend of comfort, style, and modern amenities."
           inView={inView}
         />
 
@@ -37,7 +37,7 @@ export default function FeaturedRooms() {
               )}
               <div className="relative overflow-hidden h-56">
                 <img
-                  src={`https://images.unsplash.com/${room.image}?auto=format&fit=crop&w=600&q=80`}
+                  src={room.image}
                   alt={room.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

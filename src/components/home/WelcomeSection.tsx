@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, fadeInUp, slideInLeft, slideInRight } from '@/hooks/useScrollAnimation'
-import { HOTEL_INFO } from '@/data/hotelData'
+import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
 import { Award, MapPin, Star } from 'lucide-react'
 
 export default function WelcomeSection() {
@@ -20,15 +20,15 @@ export default function WelcomeSection() {
           >
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80"
-                alt="Narang Hotel lobby"
+                src={GM_IMAGES.trip}
+                alt="GM Resorts overview"
                 className="w-full h-[480px] object-cover"
               />
               {/* Second image overlay */}
               <div className="absolute -bottom-8 -right-8 w-56 h-44 hidden md:block">
                 <img
-                  src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=400&q=80"
-                  alt="Narang Hotel restaurant"
+                  src={GM_IMAGES.ap4}
+                  alt="GM Resorts swimming pool"
                   className="w-full h-full object-cover border-4 border-white shadow-2xl"
                 />
               </div>
@@ -36,8 +36,8 @@ export default function WelcomeSection() {
 
             {/* Experience badge */}
             <div className="absolute -top-5 -left-5 bg-gold-500 text-white p-5 text-center hidden md:block">
-              <p className="text-3xl font-display font-bold">20+</p>
-              <p className="text-xs font-sans font-medium tracking-wide uppercase mt-1">Years of<br />Excellence</p>
+              <p className="text-3xl font-display font-bold">4★</p>
+              <p className="text-xs font-sans font-medium tracking-wide uppercase mt-1">Luxury<br />Resort</p>
             </div>
           </motion.div>
 
@@ -48,10 +48,10 @@ export default function WelcomeSection() {
             variants={slideInRight}
           >
             <p className="text-gold-500 text-xs font-sans font-semibold tracking-widest uppercase mb-4">
-              Welcome to Narang Hotel
+              Welcome to GM Resorts
             </p>
             <h2 className="text-4xl md:text-5xl font-display text-hotel-dark leading-tight mb-2">
-              A Premier Stay in
+              The Only Luxury Resort in
             </h2>
             <h2 className="text-4xl md:text-5xl font-display text-gold-500 leading-tight mb-6">
               Hanumangarh
@@ -59,17 +59,17 @@ export default function WelcomeSection() {
             <div className="w-14 h-px bg-gold-500 mb-6" />
 
             <p className="text-gray-600 font-sans leading-relaxed mb-4">
-              Located on Sri Ganganagar Road, just steps from Hanumangarh Junction's bus stand, Narang Hotel & Restaurant has been welcoming guests from across India with genuine Rajasthani warmth for over two decades.
+              Situated on the scenic Satipura Bypass Road, GM Resorts is Hanumangarh's only 4-star luxury resort — featuring an outdoor swimming pool, rooftop dining, three banquet halls, and sprawling wedding lawns.
             </p>
             <p className="text-gray-600 font-sans leading-relaxed mb-8">
-              Our 45 well-appointed rooms and suites combine modern amenities with comfortable elegance. Whether you're here for business, leisure, or a family gathering, we ensure every stay is memorable.
+              Our 34 meticulously designed rooms and suites combine modern amenities with elegant décor. Whether you're here for leisure, a wedding, or a corporate retreat, we ensure every stay is truly memorable.
             </p>
 
             {/* Highlights */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               {[
-                { icon: Star, label: '3-Star', sub: 'Rating' },
-                { icon: Award, label: '4.3/5', sub: 'Guest Score' },
+                { icon: Star, label: '4-Star', sub: 'Rating' },
+                { icon: Award, label: '4.0/5', sub: 'Guest Score' },
                 { icon: MapPin, label: '335512', sub: 'Hanumangarh' },
               ].map(({ icon: Icon, label, sub }) => (
                 <div key={label} className="text-center p-4 bg-white border border-gray-100">

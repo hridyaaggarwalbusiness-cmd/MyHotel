@@ -96,14 +96,14 @@ export default function LocationSection() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Narang Hotel Location Map"
+                title="GM Resorts Location Map"
               />
               {/* Map overlay badge */}
               <div className="absolute top-4 left-4 bg-white shadow-lg px-4 py-2 flex items-center gap-2">
                 <div className="w-2 h-2 bg-gold-500 rounded-full animate-pulse" />
                 <div>
-                  <p className="text-xs font-sans font-semibold text-hotel-dark">Narang Hotel</p>
-                  <p className="text-xs text-gray-400 font-sans">Hanumangarh Junction</p>
+                  <p className="text-xs font-sans font-semibold text-hotel-dark">GM Resorts</p>
+                  <p className="text-xs text-gray-400 font-sans">Hanumangarh, Rajasthan</p>
                 </div>
               </div>
             </div>

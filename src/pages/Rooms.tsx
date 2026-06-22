@@ -23,7 +23,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
         {/* Image gallery */}
         <div className="relative h-72 overflow-hidden">
           <img
-            src={`https://images.unsplash.com/${room.images[activeImage]}?auto=format&fit=crop&w=900&q=80`}
+            src={room.images[activeImage]}
             alt={room.name}
             className="w-full h-full object-cover transition-all duration-700"
             onClick={() => setLightboxOpen(true)}
@@ -47,7 +47,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
                 }`}
               >
                 <img
-                  src={`https://images.unsplash.com/${img}?auto=format&fit=crop&w=80&q=60`}
+                  src={img}
                   alt=""
                   className="w-full h-full object-cover"
                 />
@@ -148,7 +148,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
             </button>
             <div className="relative max-w-4xl w-full mx-4" onClick={(e) => e.stopPropagation()}>
               <img
-                src={`https://images.unsplash.com/${room.images[activeImage]}?auto=format&fit=crop&w=1400&q=90`}
+                src={room.images[activeImage]}
                 alt={room.name}
                 className="w-full h-auto max-h-[85vh] object-contain"
               />
@@ -161,7 +161,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
                       activeImage === i ? 'border-gold-400' : 'border-white/30'
                     }`}
                   >
-                    <img src={`https://images.unsplash.com/${img}?auto=format&fit=crop&w=100&q=60`} alt="" className="w-full h-full object-cover" />
+                    <img src={img} alt="" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -179,14 +179,14 @@ export default function Rooms() {
   return (
     <>
       <Helmet>
-        <title>Rooms & Suites | Narang Hotel Hanumangarh</title>
-        <meta name="description" content="Explore our 45 well-appointed rooms and suites at Narang Hotel, Hanumangarh. Choose from Standard, Deluxe, Executive Suite, and Family Room categories." />
+        <title>Rooms & Suites | GM Resorts Hanumangarh</title>
+        <meta name="description" content="Explore our 34 well-appointed rooms and suites at GM Resorts, Hanumangarh. Choose from Deluxe, Super Deluxe, and Suite categories." />
       </Helmet>
 
       <PageHero
         title="Rooms & Suites"
-        subtitle="45 thoughtfully designed rooms offering comfort, elegance, and modern amenities"
-        imageUrl="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1600&q=85"
+        subtitle="34 thoughtfully designed rooms offering comfort, elegance, and modern amenities"
+        imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Accommodation"
       />
 
@@ -195,7 +195,7 @@ export default function Rooms() {
           <SectionHeader
             eyebrow="Our Accommodation"
             title="Find Your Perfect Room"
-            subtitle="Every room at Narang Hotel is designed with your comfort in mind — air-conditioned, Wi-Fi enabled, and thoughtfully furnished."
+            subtitle="Every room at GM Resorts is designed with your comfort in mind — air-conditioned, Wi-Fi enabled, and thoughtfully furnished."
             inView={inView}
           />
 
