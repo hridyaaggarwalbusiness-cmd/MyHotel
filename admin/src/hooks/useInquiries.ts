@@ -3,6 +3,18 @@ import { collection, onSnapshot, query, orderBy } from 'firebase/firestore'
 import { db } from '@/firebase/config'
 import toast from 'react-hot-toast'
 
+async function showNotification(title: string, body: string, tag?: string): Promise<void> {
+  if (Notification.permission !== 'granted') return
+  if ('serviceWorker' in navigator) {
+    const reg = await navigator.serviceWorker.ready.catch(() => null)
+    if (reg) {
+      reg.showNotification(title, { body, icon: '/favicon.svg', tag })
+      return
+    }
+  }
+  new Notification(title, { body, icon: '/favicon.svg', tag })
+}
+
 export interface Inquiry {
   id: string
   inquiryNumber: string
@@ -45,13 +57,7 @@ export function useInquiries(): InquiriesState {
               const name = (d.fullName as string) ?? 'Someone'
               const room = (d.roomCategory as string) ?? 'a room'
               toast(`New inquiry from ${name} — ${room}`, { duration: 10000, icon: '🔔' })
-              if (Notification.permission === 'granted') {
-                new Notification('New Inquiry Received!', {
-                  body: `${name} — ${room}`,
-                  icon: '/favicon.svg',
-                  tag: 'inquiry-' + change.doc.id,
-                })
-              }
+              showNotification('New Inquiry Received!', `${name} — ${room}`, 'inquiry-' + change.doc.id)
             }
           })
         }
