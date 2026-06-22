@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { inquiryService, InquiryFormData } from '@/services/inquiryService'
+import { requestFCMToken, notifyAdmin } from '@/utils/notifications'
 
 interface UseInquiryReturn {
   isSubmitting: boolean
@@ -21,9 +22,14 @@ export function useInquiry(): UseInquiryReturn {
     setError(null)
 
     try {
-      const result = await inquiryService.create(data)
+      const fcmToken = await requestFCMToken().catch(() => null)
+      const result = await inquiryService.create({ ...data, fcmToken: fcmToken ?? undefined })
       setInquiryNumber(result.inquiryNumber)
       setIsSuccess(true)
+      notifyAdmin(
+        'New Inquiry Received',
+        `${data.fullName} has submitted an inquiry for ${data.roomCategory}`
+      ).catch(() => {})
     } catch (err) {
       console.error('Error submitting inquiry:', err)
       setError('Failed to submit inquiry. Please try again or contact us directly.')

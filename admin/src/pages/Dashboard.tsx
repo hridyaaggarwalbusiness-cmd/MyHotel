@@ -4,6 +4,7 @@ import { useInquiries } from '@/hooks/useInquiries'
 import { useRooms } from '@/hooks/useRooms'
 import { useGallery } from '@/hooks/useGallery'
 import { seedInitialData } from '@/services/seedService'
+import { setupAdminNotifications } from '@/utils/notifications'
 import {
   ClipboardList,
   BedDouble,
@@ -34,6 +35,10 @@ export default function Dashboard() {
   const { images, loading: galleryLoading } = useGallery()
   const [seeded, setSeeded] = useState(false)
   const [seeding, setSeeding] = useState(false)
+
+  useEffect(() => {
+    setupAdminNotifications().catch(() => {})
+  }, [])
 
   useEffect(() => {
     if (!seeded && !roomsLoading) {

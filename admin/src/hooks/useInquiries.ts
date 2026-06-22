@@ -15,6 +15,7 @@ export interface Inquiry {
   specialRequests?: string
   status: 'pending' | 'confirmed' | 'rejected'
   adminNotes?: string
+  fcmToken?: string
   createdAt: { seconds: number; nanoseconds: number } | string
   updatedAt?: { seconds: number; nanoseconds: number } | string
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { doc, updateDoc, serverTimestamp } from 'firebase/firestore'
 import { db } from '@/firebase/config'
 import { useInquiries, type Inquiry } from '@/hooks/useInquiries'
+import { sendFCMPush } from '@/utils/notifications'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import {
@@ -52,6 +53,13 @@ function InquiryRow({ inquiry }: { inquiry: Inquiry }) {
         status,
         updatedAt: serverTimestamp(),
       })
+      if (inquiry.fcmToken && status !== 'pending') {
+        const title = status === 'confirmed' ? 'Inquiry Confirmed!' : 'Inquiry Update'
+        const body = status === 'confirmed'
+          ? `Your inquiry ${inquiry.inquiryNumber} has been confirmed. We will contact you shortly.`
+          : `Your inquiry ${inquiry.inquiryNumber} could not be accommodated at this time.`
+        sendFCMPush(inquiry.fcmToken, title, body).catch(() => {})
+      }
       toast.success(`Inquiry marked as ${status}`)
     } catch {
       toast.error('Failed to update status')

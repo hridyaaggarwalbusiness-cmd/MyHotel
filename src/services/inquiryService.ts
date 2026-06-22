@@ -22,6 +22,7 @@ export interface InquiryFormData {
   numberOfGuests: number
   roomCategory: string
   specialRequests?: string
+  fcmToken?: string
 }
 
 export interface Inquiry extends InquiryFormData {
