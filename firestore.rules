@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Inquiries - allow public write (create), deny read
+    match /inquiries/{document} {
+      allow create: if request.resource.data.keys().hasAll([
+        'fullName', 'mobileNumber', 'email',
+        'checkInDate', 'checkOutDate', 'numberOfGuests', 'roomCategory'
+      ])
+      && request.resource.data.fullName is string
+      && request.resource.data.fullName.size() > 0
+      && request.resource.data.email is string
+      && request.resource.data.email.matches('.*@.*\\..*');
+      allow read, update, delete: if false; // Admin only (add auth later)
+    }
+
+    // Contact messages - allow public write (create), deny read
+    match /contact_messages/{document} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message'])
+        && request.resource.data.message.size() >= 20;
+      allow read, update, delete: if false; // Admin only
+    }
+  }
+}

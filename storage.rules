@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Hotel images - public read, deny write (managed by admin only)
+    match /hotel-images/{allPaths=**} {
+      allow read: if true;
+      allow write: if false; // Admin only (add auth later)
+    }
+
+    // Gallery images - public read
+    match /gallery/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

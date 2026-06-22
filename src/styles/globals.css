@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #d4931f;
+    --gold-light: #e8b03b;
+    --gold-dark: #b87217;
+    --hotel-dark: #1a0f0a;
+    --hotel-brown: #3d1f0d;
+    --hotel-cream: #fdf6e9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-hotel-cream text-hotel-dark font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  ::selection {
+    background: rgba(212, 147, 31, 0.3);
+    color: #1a0f0a;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-gold-500 text-white font-sans font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:bg-gold-600 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 border border-gold-500 text-gold-500 font-sans font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:bg-gold-500 hover:text-white;
+  }
+
+  .btn-white {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-white text-hotel-dark font-sans font-medium text-sm tracking-widest uppercase transition-all duration-300 hover:bg-gold-500 hover:text-white;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl font-display text-hotel-dark;
+  }
+
+  .section-subheading {
+    @apply text-lg font-sans text-gray-600 mt-4 leading-relaxed;
+  }
+
+  .gold-divider {
+    @apply w-16 h-px bg-gold-500 mx-auto my-6;
+  }
+
+  .gold-divider-left {
+    @apply w-16 h-px bg-gold-500 my-6;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:shadow-2xl hover:-translate-y-1;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .nav-link {
+    @apply text-sm font-sans font-medium tracking-widest uppercase transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 bg-white text-hotel-dark font-sans text-sm focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500 transition-colors duration-200 placeholder-gray-400;
+  }
+
+  .label-field {
+    @apply block text-xs font-sans font-semibold text-gray-700 tracking-widest uppercase mb-2;
+  }
+
+  .page-hero {
+    @apply relative h-72 md:h-96 flex items-center justify-center overflow-hidden;
+  }
+
+  .overlay-dark {
+    @apply absolute inset-0 bg-black/50;
+  }
+
+  .overlay-gradient {
+    @apply absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60;
+  }
+}
+
+@layer utilities {
+  .writing-mode-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .image-cover {
+    @apply object-cover w-full h-full;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fdf6e9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4931f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b87217;
+}
+
+/* Lightbox overlay */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+/* Page transition */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms, transform 400ms;
+}
+
+/* Animated underline */
+.animated-underline {
+  position: relative;
+}
+
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #d4931f;
+  transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+  width: 100%;
+}
