@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { doc, setDoc, updateDoc, getDoc, collection, onSnapshot, query, orderBy } from 'firebase/firestore'
-import { db } from '@/firebase/config'
-import { ArrowLeft, RefreshCw, X, Check, Link2, Camera } from 'lucide-react'
+import { doc, setDoc, updateDoc, getDoc } from 'firebase/firestore'
+import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
+import { db, storage } from '@/firebase/config'
+import { ArrowLeft, RefreshCw, X, Link2, Camera, ImageUp, Loader2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 const PAGES = [
@@ -16,12 +17,6 @@ const PAGES = [
 
 const MAIN_SITE = 'https://gm-resorts-hanumangarh.web.app'
 
-interface GalleryItem {
-  id: string
-  url: string
-  caption: string
-}
-
 interface EditState {
   editId: string
   currentUrl: string
@@ -32,23 +27,10 @@ export default function VisualEditor() {
   const [editState, setEditState] = useState<EditState | null>(null)
   const [selectedUrl, setSelectedUrl] = useState('')
   const [urlInput, setUrlInput] = useState('')
-  const [gallery, setGallery] = useState<GalleryItem[]>([])
+  const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
-
-  useEffect(() => {
-    const q = query(collection(db, 'gallery'), orderBy('order', 'asc'))
-    const unsub = onSnapshot(q, (snap) => {
-      setGallery(
-        snap.docs.map((d) => ({
-          id: d.id,
-          url: d.data().url as string,
-          caption: d.data().caption as string,
-        }))
-      )
-    }, () => {})
-    return unsub
-  }, [])
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
@@ -64,11 +46,30 @@ export default function VisualEditor() {
 
   const iframeSrc = `${MAIN_SITE}${currentPage}?__gm_edit__=1`
 
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setUploading(true)
+    try {
+      const path = `site-images/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`
+      const snap = await uploadBytes(storageRef(storage, path), file)
+      const url = await getDownloadURL(snap.ref)
+      setSelectedUrl(url)
+      setUrlInput('')
+    } catch (err) {
+      toast.error('Upload failed. Make sure Firebase Storage is enabled.')
+      console.error(err)
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+  }
+
   const handleSave = async () => {
     if (!editState) return
     const url = urlInput.trim() || selectedUrl
     if (!url) {
-      toast.error('Select an image or enter a URL')
+      toast.error('Choose a photo or enter a URL')
       return
     }
 
@@ -169,10 +170,19 @@ export default function VisualEditor() {
         />
       </div>
 
+      {/* Hidden file input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFileChange}
+      />
+
       {/* Image picker modal */}
       {editState && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg flex flex-col">
             <div className="flex items-center justify-between p-5 border-b border-gray-100">
               <div>
                 <h2 className="text-lg font-semibold text-gray-900">Change Image</h2>
@@ -186,7 +196,7 @@ export default function VisualEditor() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-5">
+            <div className="p-5 space-y-5">
               {/* Current image */}
               <div>
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
@@ -199,44 +209,46 @@ export default function VisualEditor() {
                 />
               </div>
 
-              {/* Gallery thumbnails */}
-              {gallery.length > 0 && (
-                <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
-                    Select from Gallery
-                  </p>
-                  <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-h-52 overflow-y-auto pr-1">
-                    {gallery.map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => {
-                          setSelectedUrl(item.url)
-                          setUrlInput('')
-                        }}
-                        className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-all ${
-                          selectedUrl === item.url
-                            ? 'border-gold-500 shadow-md'
-                            : 'border-transparent hover:border-gray-300'
-                        }`}
-                        title={item.caption}
-                      >
-                        <img
-                          src={item.url}
-                          alt={item.caption}
-                          className="w-full h-full object-cover"
-                        />
-                        {selectedUrl === item.url && (
-                          <div className="absolute inset-0 bg-gold-500/20 flex items-center justify-center">
-                            <Check size={16} className="text-gold-600 drop-shadow" />
-                          </div>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+              {/* Photo picker */}
+              <div>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                  Choose New Image
+                </p>
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                  className="w-full flex items-center justify-center gap-3 border-2 border-dashed border-gray-200 hover:border-gold-400 rounded-xl py-5 transition-colors disabled:opacity-60"
+                >
+                  {uploading ? (
+                    <>
+                      <Loader2 size={20} className="text-gold-500 animate-spin" />
+                      <span className="text-sm text-gray-600 font-medium">Uploading…</span>
+                    </>
+                  ) : (
+                    <>
+                      <ImageUp size={20} className="text-gold-500" />
+                      <span className="text-sm text-gray-700 font-medium">Pick from Gallery</span>
+                    </>
+                  )}
+                </button>
 
-              {/* URL input */}
+                {/* Preview of uploaded image */}
+                {selectedUrl && !uploading && (
+                  <div className="mt-3 flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <img
+                      src={selectedUrl}
+                      alt="Selected"
+                      className="w-14 h-14 object-cover rounded-lg shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-green-700">Photo selected ✓</p>
+                      <p className="text-xs text-gray-500 truncate mt-0.5">{selectedUrl}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* URL input as alternative */}
               <div>
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                   Or Enter Image URL
@@ -276,7 +288,7 @@ export default function VisualEditor() {
               </button>
               <button
                 onClick={handleSave}
-                disabled={saving || (!selectedUrl && !urlInput.trim())}
+                disabled={saving || uploading || (!selectedUrl && !urlInput.trim())}
                 className="px-5 py-2.5 bg-gold-500 hover:bg-gold-600 disabled:bg-gray-100 disabled:text-gray-400 text-white text-sm font-semibold rounded-lg transition-colors"
               >
                 {saving ? 'Updating...' : 'Update Image'}
