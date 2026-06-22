@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, setDoc } from 'firebase/firestore'
 import toast from 'react-hot-toast'
 import { db } from '@/firebase/config'
 import { useInquiries } from '@/hooks/useInquiries'
@@ -58,30 +58,24 @@ export default function Dashboard() {
         return
       }
 
-      // 3. Get a fresh token directly (bypasses stale Firestore value)
-      const freshToken = await getFreshFCMToken()
+      // 3. Force-delete old subscription and get a brand-new token
+      toast('Renewing push subscription…', { duration: 2000 })
+      const freshToken = await getFreshFCMToken(true) // true = deleteToken first
       if (!freshToken) {
-        toast.error('Could not get FCM token. Check browser console.')
+        toast.error('Could not get FCM token after renewal. Check browser console.')
         return
       }
 
-      // 4. Compare with stored token and update if different
-      const snap = await getDoc(doc(db, 'adminConfig', 'fcm'))
-      const storedToken = snap.data()?.token as string | undefined
-      const tail = (t: string) => t.slice(-8)
-      if (freshToken !== storedToken) {
-        toast(`Token refreshed (was …${tail(storedToken ?? '???')}, now …${tail(freshToken)})`, { duration: 4000 })
-        await setDoc(doc(db, 'adminConfig', 'fcm'), { token: freshToken }, { merge: true })
-      } else {
-        toast(`Token OK (…${tail(freshToken)})`, { duration: 2000 })
-      }
+      // 4. Save the new token to Firestore
+      await setDoc(doc(db, 'adminConfig', 'fcm'), { token: freshToken }, { merge: true })
+      toast(`New token saved (…${freshToken.slice(-8)})`, { duration: 3000 })
 
-      // 5. Send push to the fresh token
+      // 5. Send push to the new token
       await sendFCMPush(freshToken, 'Test Notification', 'FCM pipeline is working!')
-      toast.success('Push sent via FCM API — a notification should appear shortly.')
+      toast.success('Push sent — a notification should appear in a few seconds.')
 
-      // 6. Also fire a direct browser notification as a sanity check
-      new Notification('Direct test', { body: 'If you see this but not the FCM one, push delivery is the issue.', icon: '/favicon.svg' })
+      // 6. Direct browser notification for comparison
+      new Notification('Direct test', { body: 'This is instant. The FCM one takes ~2 sec.', icon: '/favicon.svg' })
     } catch (e) {
       console.error('[FCM] handleTestPush error:', e)
       toast.error('Test failed: ' + String(e))

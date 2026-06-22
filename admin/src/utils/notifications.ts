@@ -1,4 +1,4 @@
-import { getMessaging, getToken, onMessage } from 'firebase/messaging'
+import { getMessaging, getToken, onMessage, deleteToken } from 'firebase/messaging'
 import { doc, setDoc } from 'firebase/firestore'
 import toast from 'react-hot-toast'
 import { app, db } from '@/firebase/config'
@@ -83,10 +83,13 @@ async function getOAuthToken(): Promise<string | null> {
   }
 }
 
-export async function getFreshFCMToken(): Promise<string | null> {
+export async function getFreshFCMToken(forceRenew = false): Promise<string | null> {
   if (!VAPID_KEY) { console.error('[FCM] VAPID key missing'); return null }
   try {
     const messaging = getMessaging(app)
+    if (forceRenew) {
+      try { await deleteToken(messaging) } catch { /* no existing token — fine */ }
+    }
     const token = await getToken(messaging, { vapidKey: VAPID_KEY })
     return token || null
   } catch (e) {
