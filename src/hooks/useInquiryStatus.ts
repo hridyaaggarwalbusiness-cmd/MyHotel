@@ -15,7 +15,7 @@ async function showNotification(title: string, body: string): Promise<void> {
   if ('serviceWorker' in navigator) {
     const reg = await navigator.serviceWorker.ready.catch(() => null)
     if (reg) {
-      reg.showNotification(title, { body, icon: '/favicon.svg' })
+      reg.showNotification(title, { body, icon: '/favicon.svg', vibrate: [200, 100, 200] } as NotificationOptions)
       return
     }
   }

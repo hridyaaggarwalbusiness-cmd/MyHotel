@@ -8,7 +8,7 @@ async function showNotification(title: string, body: string, tag?: string): Prom
   if ('serviceWorker' in navigator) {
     const reg = await navigator.serviceWorker.ready.catch(() => null)
     if (reg) {
-      reg.showNotification(title, { body, icon: '/favicon.svg', tag })
+      reg.showNotification(title, { body, icon: '/favicon.svg', tag, vibrate: [200, 100, 200] } as NotificationOptions)
       return
     }
   }
