@@ -3,17 +3,18 @@ import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, scaleIn } from '@/hooks/useScrollAnimation'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { ArrowRight } from 'lucide-react'
-import { GM_IMAGES } from '@/data/hotelData'
-
-const previewImages = [
-  { url: GM_IMAGES.main,  span: 'lg:col-span-2 lg:row-span-2', height: 'h-64 lg:h-full', alt: 'GM Resorts exterior' },
-  { url: GM_IMAGES.ap3,   span: '', height: 'h-48', alt: 'Suite room' },
-  { url: GM_IMAGES.ap4,   span: '', height: 'h-48', alt: 'Swimming pool' },
-  { url: GM_IMAGES.ap5,   span: 'lg:col-span-2', height: 'h-48', alt: 'Resort amenities' },
-]
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 
 export default function GalleryPreview() {
   const { ref, inView } = useScrollAnimation(0.1)
+  const siteImages = useFirestoreSiteImages()
+
+  const previewImages = [
+    { url: siteImages.galleryPreview0, editId: 'site:galleryPreview0', span: 'lg:col-span-2 lg:row-span-2', height: 'h-64 lg:h-full', alt: 'GM Resorts exterior' },
+    { url: siteImages.galleryPreview1, editId: 'site:galleryPreview1', span: '', height: 'h-48', alt: 'Suite room' },
+    { url: siteImages.galleryPreview2, editId: 'site:galleryPreview2', span: '', height: 'h-48', alt: 'Swimming pool' },
+    { url: siteImages.galleryPreview3, editId: 'site:galleryPreview3', span: 'lg:col-span-2', height: 'h-48', alt: 'Resort amenities' },
+  ]
 
   return (
     <section ref={ref} className="py-24 bg-hotel-warm overflow-hidden">
@@ -31,9 +32,9 @@ export default function GalleryPreview() {
           variants={staggerContainer}
           className="grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 lg:h-96"
         >
-          {previewImages.map((img, i) => (
+          {previewImages.map((img) => (
             <motion.div
-              key={img.url}
+              key={img.editId}
               variants={scaleIn}
               className={`group relative overflow-hidden ${img.span} ${img.height}`}
             >
@@ -41,6 +42,7 @@ export default function GalleryPreview() {
                 src={img.url}
                 alt={img.alt}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                data-edit-id={img.editId}
               />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">

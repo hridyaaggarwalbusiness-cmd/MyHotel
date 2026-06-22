@@ -62,6 +62,7 @@ export default function CheckAvailability() {
         title="Check Availability"
         subtitle="Submit your inquiry and our team will confirm your booking within 24 hours"
         imageUrl="https://static.airpaz.com/cdn-cgi/image/w=900,h=650,f=webp/h001/650/NDkxNjg4Mzg3LmpwZw==/az1iYjkwZTUxMGFjYTY0ZjcyYTY1MWM2ZGExMzJkZjBmYTc4MzU5N2UzMmI1MmIxN2EzNjU0ODYyODUxOTgyZWM1Jm89.png?hotelId=4587103"
+        editId="site:checkAvailabilityHero"
         breadcrumb="Book a Stay"
       />
 

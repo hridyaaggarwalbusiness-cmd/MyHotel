@@ -12,7 +12,7 @@ export function useFirestoreRooms() {
       q,
       (snap) => {
         if (!snap.empty) {
-          const data = snap.docs.map((d) => ({ ...d.data() })) as typeof ROOM_CATEGORIES
+          const data = snap.docs.map((d) => ({ id: d.id, ...d.data() })) as typeof ROOM_CATEGORIES
           setRooms(data)
         }
       },

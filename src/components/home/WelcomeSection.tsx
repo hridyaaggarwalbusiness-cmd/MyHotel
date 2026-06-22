@@ -1,17 +1,18 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useScrollAnimation, fadeInUp, slideInLeft, slideInRight } from '@/hooks/useScrollAnimation'
-import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
+import { useScrollAnimation, slideInLeft, slideInRight } from '@/hooks/useScrollAnimation'
+import { HOTEL_INFO } from '@/data/hotelData'
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 import { Award, MapPin, Star } from 'lucide-react'
 
 export default function WelcomeSection() {
   const { ref, inView } = useScrollAnimation()
+  const siteImages = useFirestoreSiteImages()
 
   return (
     <section ref={ref} className="py-24 bg-hotel-cream overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Images */}
           <motion.div
             initial="hidden"
             animate={inView ? 'visible' : 'hidden'}
@@ -20,28 +21,27 @@ export default function WelcomeSection() {
           >
             <div className="relative">
               <img
-                src={GM_IMAGES.trip}
+                src={siteImages.welcomeMain}
                 alt="GM Resorts overview"
                 className="w-full h-[480px] object-cover"
+                data-edit-id="site:welcomeMain"
               />
-              {/* Second image overlay */}
               <div className="absolute -bottom-8 -right-8 w-56 h-44 hidden md:block">
                 <img
-                  src={GM_IMAGES.ap4}
+                  src={siteImages.welcomeSecondary}
                   alt="GM Resorts swimming pool"
                   className="w-full h-full object-cover border-4 border-white shadow-2xl"
+                  data-edit-id="site:welcomeSecondary"
                 />
               </div>
             </div>
 
-            {/* Experience badge */}
             <div className="absolute -top-5 -left-5 bg-gold-500 text-white p-5 text-center hidden md:block">
               <p className="text-3xl font-display font-bold">4★</p>
               <p className="text-xs font-sans font-medium tracking-wide uppercase mt-1">Luxury<br />Resort</p>
             </div>
           </motion.div>
 
-          {/* Content */}
           <motion.div
             initial="hidden"
             animate={inView ? 'visible' : 'hidden'}
@@ -65,7 +65,6 @@ export default function WelcomeSection() {
               Our 34 meticulously designed rooms and suites combine modern amenities with elegant décor. Whether you're here for leisure, a wedding, or a corporate retreat, we ensure every stay is truly memorable.
             </p>
 
-            {/* Highlights */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               {[
                 { icon: Star, label: '4-Star', sub: 'Rating' },

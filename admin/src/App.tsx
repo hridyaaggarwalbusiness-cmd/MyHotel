@@ -9,6 +9,7 @@ import ContactMessages from '@/pages/ContactMessages'
 import Rooms from '@/pages/Rooms'
 import Gallery from '@/pages/Gallery'
 import HotelInfo from '@/pages/HotelInfo'
+import VisualEditor from '@/pages/VisualEditor'
 
 export default function App() {
   return (
@@ -33,6 +34,15 @@ export default function App() {
       />
       <Routes>
         <Route path="/login" element={<Login />} />
+        {/* Visual Editor — fullscreen, no sidebar */}
+        <Route
+          path="/visual-editor"
+          element={
+            <ProtectedRoute>
+              <VisualEditor />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/*"
           element={

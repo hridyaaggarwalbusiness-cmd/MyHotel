@@ -15,7 +15,7 @@ function PageLoader() {
     <div className="min-h-screen flex items-center justify-center bg-hotel-cream">
       <div className="flex flex-col items-center gap-4">
         <div className="w-12 h-12 bg-gold-500 flex items-center justify-center animate-pulse">
-          <span className="text-white font-display text-xl font-bold">N</span>
+          <span className="text-white font-display text-xl font-bold">G</span>
         </div>
         <div className="flex gap-1.5">
           <div className="w-1.5 h-1.5 bg-gold-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />

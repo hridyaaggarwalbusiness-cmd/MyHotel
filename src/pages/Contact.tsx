@@ -60,6 +60,7 @@ export default function Contact() {
         subtitle="We're here to help make your stay perfect"
         imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Contact"
+        editId="site:contactHero"
       />
 
       <section ref={ref} className="py-20 bg-hotel-cream overflow-hidden">

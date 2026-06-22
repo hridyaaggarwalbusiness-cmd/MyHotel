@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, fadeInUp } from '@/hooks/useScrollAnimation'
-import { ROOM_CATEGORIES } from '@/data/hotelData'
+import { useFirestoreRooms } from '@/hooks/useFirestoreRooms'
 import { Users, ArrowRight, IndianRupee } from 'lucide-react'
 import SectionHeader from '@/components/ui/SectionHeader'
 
 export default function FeaturedRooms() {
   const { ref, inView } = useScrollAnimation(0.1)
+  const rooms = useFirestoreRooms()
 
   return (
     <section ref={ref} className="py-24 bg-white">
@@ -24,7 +25,7 @@ export default function FeaturedRooms() {
           variants={staggerContainer}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          {ROOM_CATEGORIES.map((room) => (
+          {rooms.map((room) => (
             <motion.div
               key={room.id}
               variants={fadeInUp}
@@ -40,6 +41,7 @@ export default function FeaturedRooms() {
                   src={room.image}
                   alt={room.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  data-edit-id={`room:${room.id}:0`}
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300" />
               </div>

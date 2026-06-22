@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import EditModeOverlay from '@/components/EditModeOverlay'
 
 export default function MainLayout() {
   const { pathname } = useLocation()
@@ -17,6 +18,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <EditModeOverlay />
     </div>
   )
 }

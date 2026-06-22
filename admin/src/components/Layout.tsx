@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  Camera,
 } from 'lucide-react'
 
 const navItems = [
@@ -24,6 +25,7 @@ const navItems = [
   { path: '/gallery',          label: 'Gallery',         icon: Images          },
   { path: '/hotel-info',       label: 'Hotel Info',      icon: Building2       },
   { path: '/contact-messages', label: 'Messages',        icon: MessageSquare   },
+  { path: '/visual-editor',    label: 'Visual Editor',   icon: Camera          },
 ]
 
 interface LayoutProps {

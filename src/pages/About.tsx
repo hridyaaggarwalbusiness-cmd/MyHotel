@@ -2,7 +2,8 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, fadeInUp, slideInLeft, slideInRight } from '@/hooks/useScrollAnimation'
-import { HOTEL_INFO, AMENITIES, NEARBY_ATTRACTIONS, GM_IMAGES } from '@/data/hotelData'
+import { HOTEL_INFO, AMENITIES, NEARBY_ATTRACTIONS } from '@/data/hotelData'
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 import PageHero from '@/components/ui/PageHero'
 import SectionHeader from '@/components/ui/SectionHeader'
 import {
@@ -21,6 +22,7 @@ export default function About() {
   const storyRef = useScrollAnimation()
   const amenitiesRef = useScrollAnimation(0.1)
   const attractionsRef = useScrollAnimation(0.1)
+  const siteImages = useFirestoreSiteImages()
 
   return (
     <>
@@ -34,6 +36,7 @@ export default function About() {
         subtitle="Hanumangarh's only 4-star luxury resort — where elegance meets Rajasthani warmth"
         imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="About Us"
+        editId="site:aboutHero"
       />
 
       {/* Hotel Story */}
@@ -71,20 +74,23 @@ export default function About() {
             >
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src={GM_IMAGES.ap1}
+                  src={siteImages.aboutImg1}
                   alt="GM Resorts deluxe room"
                   className="h-56 w-full object-cover"
+                  data-edit-id="site:aboutImg1"
                 />
                 <img
-                  src={GM_IMAGES.ap3}
+                  src={siteImages.aboutImg2}
                   alt="GM Resorts suite"
                   className="h-56 w-full object-cover"
+                  data-edit-id="site:aboutImg2"
                 />
               </div>
               <img
-                src={GM_IMAGES.ap4}
+                src={siteImages.aboutImg3}
                 alt="GM Resorts swimming pool"
                 className="h-48 w-full object-cover"
+                data-edit-id="site:aboutImg3"
               />
             </motion.div>
           </div>

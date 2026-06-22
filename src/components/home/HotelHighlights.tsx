@@ -1,30 +1,34 @@
 import { motion } from 'framer-motion'
 import { useScrollAnimation, staggerContainer, fadeInUp } from '@/hooks/useScrollAnimation'
-import { GM_IMAGES } from '@/data/hotelData'
-
-const highlights = [
-  {
-    number: '34',
-    label: 'Rooms & Suites',
-    description: 'Luxury rooms designed for every type of traveller — Deluxe, Super Deluxe, and Suite',
-    image: GM_IMAGES.ap1,
-  },
-  {
-    number: '1',
-    label: 'Outdoor Swimming Pool',
-    description: 'The only resort in Hanumangarh with a stunning outdoor swimming pool',
-    image: GM_IMAGES.ap4,
-  },
-  {
-    number: '3',
-    label: 'Banquet Halls & Lawns',
-    description: 'Elegantly designed banquet halls and sprawling lawns for weddings and events',
-    image: GM_IMAGES.ap5,
-  },
-]
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 
 export default function HotelHighlights() {
   const { ref, inView } = useScrollAnimation(0.1)
+  const siteImages = useFirestoreSiteImages()
+
+  const highlights = [
+    {
+      number: '34',
+      label: 'Rooms & Suites',
+      description: 'Luxury rooms designed for every type of traveller — Deluxe, Super Deluxe, and Suite',
+      image: siteImages.highlight0,
+      editId: 'site:highlight0',
+    },
+    {
+      number: '1',
+      label: 'Outdoor Swimming Pool',
+      description: 'The only resort in Hanumangarh with a stunning outdoor swimming pool',
+      image: siteImages.highlight1,
+      editId: 'site:highlight1',
+    },
+    {
+      number: '3',
+      label: 'Banquet Halls & Lawns',
+      description: 'Elegantly designed banquet halls and sprawling lawns for weddings and events',
+      image: siteImages.highlight2,
+      editId: 'site:highlight2',
+    },
+  ]
 
   return (
     <section ref={ref} className="py-20 bg-hotel-cream">
@@ -45,6 +49,7 @@ export default function HotelHighlights() {
                 src={h.image}
                 alt={h.label}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                data-edit-id={h.editId}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               <div className="absolute bottom-0 left-0 p-6">

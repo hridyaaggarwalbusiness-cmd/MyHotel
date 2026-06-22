@@ -42,6 +42,7 @@ export default function Gallery() {
         subtitle="A visual journey through the spaces and experiences at GM Resorts"
         imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Gallery"
+        editId="site:galleryHero"
       />
 
       <section ref={ref} className="py-20 bg-hotel-cream">
@@ -100,6 +101,7 @@ export default function Gallery() {
                     alt={img.alt}
                     className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
+                    data-edit-id={img.id ? `gallery:${img.id}` : undefined}
                   />
                   {/* Hover overlay */}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-center justify-center">

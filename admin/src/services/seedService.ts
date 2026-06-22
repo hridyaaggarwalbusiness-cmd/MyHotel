@@ -80,6 +80,28 @@ const GALLERY_SEED = [
   { url: GM_IMAGES.ap3,  category: 'rooms',     caption: 'Room Interior',           alt: 'GM Resorts room interior',        order: 12 },
 ]
 
+const SITE_IMAGES_SEED = {
+  hero:                  GM_IMAGES.main,
+  welcomeMain:           GM_IMAGES.trip,
+  welcomeSecondary:      GM_IMAGES.ap4,
+  ctaBg:                 GM_IMAGES.ap2,
+  highlight0:            GM_IMAGES.ap1,
+  highlight1:            GM_IMAGES.ap4,
+  highlight2:            GM_IMAGES.ap5,
+  galleryPreview0:       GM_IMAGES.main,
+  galleryPreview1:       GM_IMAGES.ap3,
+  galleryPreview2:       GM_IMAGES.ap4,
+  galleryPreview3:       GM_IMAGES.ap5,
+  aboutImg1:             GM_IMAGES.ap1,
+  aboutImg2:             GM_IMAGES.ap3,
+  aboutImg3:             GM_IMAGES.ap4,
+  roomsHero:             GM_IMAGES.main,
+  galleryHero:           GM_IMAGES.main,
+  aboutHero:             GM_IMAGES.main,
+  checkAvailabilityHero: GM_IMAGES.ap2,
+  contactHero:           GM_IMAGES.main,
+}
+
 const HOTEL_INFO_SEED = {
   name: 'GM Resorts',
   tagline: 'Luxury Redefined in the Heart of Hanumangarh',
@@ -127,6 +149,10 @@ export async function seedInitialData(): Promise<void> {
 
   batch.push(
     setDoc(doc(db, 'hotelInfo', 'main'), HOTEL_INFO_SEED)
+  )
+
+  batch.push(
+    setDoc(doc(db, 'siteImages', 'main'), SITE_IMAGES_SEED)
   )
 
   await Promise.all(batch)

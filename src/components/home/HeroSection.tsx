@@ -1,28 +1,30 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ChevronDown, MapPin, Star } from 'lucide-react'
-import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
+import { ChevronDown, MapPin } from 'lucide-react'
+import { HOTEL_INFO } from '@/data/hotelData'
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 
 export default function HeroSection() {
+  const siteImages = useFirestoreSiteImages()
+
   const scrollDown = () => {
     window.scrollTo({ top: window.innerHeight - 80, behavior: 'smooth' })
   }
 
   return (
     <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background */}
       <div className="absolute inset-0">
         <img
-          src={GM_IMAGES.main}
+          src={siteImages.hero}
           alt="GM Resorts - Luxury Resort in Hanumangarh, Rajasthan"
           className="w-full h-full object-cover"
           loading="eager"
+          data-edit-id="site:hero"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
       </div>
 
-      {/* Decorative gold lines */}
       <div className="absolute left-8 top-1/2 -translate-y-1/2 hidden xl:flex flex-col items-center gap-4">
         <div className="h-24 w-px bg-gradient-to-b from-transparent via-gold-400 to-transparent" />
         <p className="writing-mode-vertical text-xs font-sans font-medium tracking-widest text-gold-400 uppercase">
@@ -31,7 +33,6 @@ export default function HeroSection() {
         <div className="h-24 w-px bg-gradient-to-b from-transparent via-gold-400 to-transparent" />
       </div>
 
-      {/* Main content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -78,10 +79,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.55 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <Link
-            to="/check-availability"
-            className="btn-primary"
-          >
+          <Link to="/check-availability" className="btn-primary">
             Check Availability
           </Link>
           <Link
@@ -92,7 +90,6 @@ export default function HeroSection() {
           </Link>
         </motion.div>
 
-        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,7 +109,6 @@ export default function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Location badge */}
       <motion.div
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -126,7 +122,6 @@ export default function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
       <motion.button
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

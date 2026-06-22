@@ -2,24 +2,25 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, fadeInUp } from '@/hooks/useScrollAnimation'
 import { Phone } from 'lucide-react'
-import { HOTEL_INFO, GM_IMAGES } from '@/data/hotelData'
+import { HOTEL_INFO } from '@/data/hotelData'
+import { useFirestoreSiteImages } from '@/hooks/useFirestoreSiteImages'
 
 export default function CtaSection() {
   const { ref, inView } = useScrollAnimation()
+  const siteImages = useFirestoreSiteImages()
 
   return (
     <section ref={ref} className="relative py-24 overflow-hidden">
-      {/* Background */}
       <div className="absolute inset-0">
         <img
-          src={GM_IMAGES.ap2}
+          src={siteImages.ctaBg}
           alt="GM Resorts super deluxe room"
           className="w-full h-full object-cover"
+          data-edit-id="site:ctaBg"
         />
         <div className="absolute inset-0 bg-hotel-dark/85" />
       </div>
 
-      {/* Decorative */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-32 h-32 border border-gold-400 rotate-45" />
         <div className="absolute bottom-10 right-10 w-24 h-24 border border-gold-400 rotate-12" />

@@ -1,25 +1,31 @@
 import { motion } from 'framer-motion'
+import { useFirestoreSiteImages, SiteImages } from '@/hooks/useFirestoreSiteImages'
 
 interface PageHeroProps {
   title: string
   subtitle?: string
   imageUrl: string
   breadcrumb?: string
+  editId?: string
 }
 
-export default function PageHero({ title, subtitle, imageUrl, breadcrumb }: PageHeroProps) {
+export default function PageHero({ title, subtitle, imageUrl, breadcrumb, editId }: PageHeroProps) {
+  const siteImages = useFirestoreSiteImages()
+
+  const effectiveUrl = editId
+    ? (siteImages[editId.split(':')[1] as keyof SiteImages] ?? imageUrl)
+    : imageUrl
+
   return (
     <div className="relative h-72 md:h-96 flex items-center justify-center overflow-hidden">
-      {/* Background image */}
       <img
-        src={imageUrl}
+        src={effectiveUrl}
         alt={title}
         className="absolute inset-0 w-full h-full object-cover"
+        data-edit-id={editId}
       />
-      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
 
-      {/* Content */}
       <div className="relative z-10 text-center px-6 pt-20">
         {breadcrumb && (
           <motion.p
@@ -49,7 +55,6 @@ export default function PageHero({ title, subtitle, imageUrl, breadcrumb }: Page
             {subtitle}
           </motion.p>
         )}
-        {/* Gold divider */}
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}

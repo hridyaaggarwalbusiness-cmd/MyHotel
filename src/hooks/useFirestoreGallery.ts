@@ -3,8 +3,17 @@ import { collection, onSnapshot, query, orderBy } from 'firebase/firestore'
 import { db } from '@/firebase/config'
 import { GALLERY_IMAGES } from '@/data/hotelData'
 
-export function useFirestoreGallery() {
-  const [images, setImages] = useState(GALLERY_IMAGES)
+export interface GalleryImageItem {
+  id?: string
+  url: string
+  category: string
+  caption: string
+  alt: string
+  order?: number
+}
+
+export function useFirestoreGallery(): GalleryImageItem[] {
+  const [images, setImages] = useState<GalleryImageItem[]>(GALLERY_IMAGES)
 
   useEffect(() => {
     const q = query(collection(db, 'gallery'), orderBy('order', 'asc'))
@@ -12,11 +21,11 @@ export function useFirestoreGallery() {
       q,
       (snap) => {
         if (!snap.empty) {
-          const data = snap.docs.map((d) => ({ ...d.data() })) as typeof GALLERY_IMAGES
+          const data = snap.docs.map((d) => ({ id: d.id, ...d.data() })) as GalleryImageItem[]
           setImages(data)
         }
       },
-      () => {} // silently fall back on error
+      () => {}
     )
     return unsub
   }, [])

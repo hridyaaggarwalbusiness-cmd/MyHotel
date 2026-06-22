@@ -28,6 +28,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
             alt={room.name}
             className="w-full h-full object-cover transition-all duration-700"
             onClick={() => setLightboxOpen(true)}
+            data-edit-id={room.id ? `room:${room.id}:${activeImage}` : undefined}
           />
           <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors cursor-pointer" onClick={() => setLightboxOpen(true)} />
 
@@ -190,6 +191,7 @@ export default function Rooms() {
         subtitle="34 thoughtfully designed rooms offering comfort, elegance, and modern amenities"
         imageUrl="https://lbcdn.airpaz.com/cdn-cgi/image/w=1920,h=1080,f=webp/hotelimages/4587103/gm-resorts-hanumangarh-ebab0a655e886e4e5a5af59b6239d702.jpg"
         breadcrumb="Accommodation"
+        editId="site:roomsHero"
       />
 
       <section ref={ref} className="py-20 bg-hotel-cream">
