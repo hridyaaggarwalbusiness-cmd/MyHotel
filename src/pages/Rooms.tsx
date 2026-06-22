@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useScrollAnimation, staggerContainer, fadeInUp } from '@/hooks/useScrollAnimation'
 import { ROOM_CATEGORIES } from '@/data/hotelData'
+import { useFirestoreRooms } from '@/hooks/useFirestoreRooms'
 import PageHero from '@/components/ui/PageHero'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { Users, Maximize, Bed, Check, IndianRupee, ArrowRight, X } from 'lucide-react'
@@ -175,6 +176,7 @@ function RoomCard({ room, index }: { room: typeof ROOM_CATEGORIES[0]; index: num
 
 export default function Rooms() {
   const { ref, inView } = useScrollAnimation(0.05)
+  const rooms = useFirestoreRooms()
 
   return (
     <>
@@ -205,7 +207,7 @@ export default function Rooms() {
             variants={staggerContainer}
             className="grid grid-cols-1 lg:grid-cols-2 gap-8"
           >
-            {ROOM_CATEGORIES.map((room, i) => (
+            {rooms.map((room, i) => (
               <RoomCard key={room.id} room={room} index={i} />
             ))}
           </motion.div>

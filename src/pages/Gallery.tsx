@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { useScrollAnimation, staggerContainer, scaleIn } from '@/hooks/useScrollAnimation'
-import { GALLERY_IMAGES, GALLERY_CATEGORIES } from '@/data/hotelData'
+import { GALLERY_CATEGORIES } from '@/data/hotelData'
+import { useFirestoreGallery } from '@/hooks/useFirestoreGallery'
 import PageHero from '@/components/ui/PageHero'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react'
@@ -11,11 +12,12 @@ export default function Gallery() {
   const { ref, inView } = useScrollAnimation(0.05)
   const [activeCategory, setActiveCategory] = useState('all')
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const galleryImages = useFirestoreGallery()
 
   const filtered =
     activeCategory === 'all'
-      ? GALLERY_IMAGES
-      : GALLERY_IMAGES.filter((img) => img.category === activeCategory)
+      ? galleryImages
+      : galleryImages.filter((img) => img.category === activeCategory)
 
   const openLightbox = (index: number) => setLightboxIndex(index)
   const closeLightbox = () => setLightboxIndex(null)

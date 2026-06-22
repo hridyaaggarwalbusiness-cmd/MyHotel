@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "gm-resorts-admin",
     "public": "dist",
     "ignore": [
       "firebase.json",
