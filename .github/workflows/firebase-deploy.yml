@@ -22,6 +22,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_FCM_SERVICE_ACCOUNT: ${{ secrets.VITE_FCM_SERVICE_ACCOUNT }}
 
       - name: Deploy to Firebase Hosting
         run: npx firebase-tools deploy --only hosting --token "${{ secrets.FIREBASE_TOKEN }}" --project gm-resorts-hanumangarh --non-interactive
@@ -43,6 +45,8 @@ jobs:
       - name: Build
         working-directory: admin
         run: npm run build
+        env:
+          VITE_FCM_SERVICE_ACCOUNT: ${{ secrets.VITE_FCM_SERVICE_ACCOUNT }}
 
       - name: Deploy admin to Firebase Hosting
         working-directory: admin
