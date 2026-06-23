@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { db } from '@/firebase/config'
 
-const INQUIRY_KEY = 'gmr_pending_inquiry_id'
+const INQUIRY_KEY      = 'gmr_pending_inquiry_id'
 const NOTIFICATION_KEY = 'gmr_pending_notification'
 
 export function saveInquiryId(id: string): void {
@@ -47,11 +47,48 @@ function loadStoredNotification(): InquiryNotification | null {
   } catch { return null }
 }
 
+// Read notification data passed via URL params (from notificationclick in SW)
+function loadFromUrlParams(): InquiryNotification | null {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const type  = params.get('gmr_type') as 'confirmed' | 'rejected' | null
+    const title = params.get('gmr_title')
+    const body  = params.get('gmr_body')
+    if (type && title && body) {
+      const url = new URL(window.location.href)
+      url.searchParams.delete('gmr_type')
+      url.searchParams.delete('gmr_title')
+      url.searchParams.delete('gmr_body')
+      window.history.replaceState({}, '', url.toString())
+      return { type, title, body }
+    }
+  } catch {}
+  return null
+}
+
 export function useInquiryStatus(): InquiryNotification | null {
   const [notification, setNotification] = useState<InquiryNotification | null>(
-    () => loadStoredNotification()
+    () => loadFromUrlParams() || loadStoredNotification()
   )
 
+  // Listen for messages from the service worker (background FCM + notification tap)
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return
+    const handler = (e: MessageEvent) => {
+      if (e.data?.type !== 'INQUIRY_NOTIFICATION') return
+      const n: InquiryNotification = {
+        title: e.data.title,
+        body: e.data.body,
+        type: e.data.notificationType,
+      }
+      storeNotification(n)
+      setNotification(n)
+    }
+    navigator.serviceWorker.addEventListener('message', handler)
+    return () => navigator.serviceWorker.removeEventListener('message', handler)
+  }, [])
+
+  // Also watch Firestore directly (covers laptop/desktop open-tab case)
   useEffect(() => {
     let id: string | null = null
     try { id = localStorage.getItem(INQUIRY_KEY) } catch {}

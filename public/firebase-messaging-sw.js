@@ -4,12 +4,6 @@ importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-com
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()))
 
-self.addEventListener('push', () => {
-  self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
-    clients.forEach(c => c.postMessage({ type: 'FCM_PUSH_RECEIVED' }))
-  })
-})
-
 firebase.initializeApp({
   apiKey: 'AIzaSyDlzTOW94NVohQMlboRoS9V7dDkEKwNLOw',
   authDomain: 'gm-resorts-hanumangarh.firebaseapp.com',
@@ -24,5 +18,36 @@ const messaging = firebase.messaging()
 messaging.onBackgroundMessage((payload) => {
   const title = payload.data?.title ?? payload.notification?.title ?? 'GM Resorts'
   const body  = payload.data?.body  ?? payload.notification?.body  ?? ''
-  self.registration.showNotification(title || 'GM Resorts', { body, icon: '/favicon.svg' })
+  const notificationType = title.includes('Confirmed') ? 'confirmed' : 'rejected'
+
+  // If page is open in background, send it the notification directly
+  self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
+    clients.forEach(c => c.postMessage({ type: 'INQUIRY_NOTIFICATION', notificationType, title, body }))
+  })
+
+  self.registration.showNotification(title || 'GM Resorts', {
+    body,
+    icon: '/favicon.svg',
+    data: { notificationType, title, body },
+  })
+})
+
+// When user taps the notification, pass data to the page
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const { notificationType = 'confirmed', title = '', body = '' } = event.notification.data || {}
+  const msg = { type: 'INQUIRY_NOTIFICATION', notificationType, title, body }
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
+      const existing = clients.find(c => new URL(c.url).origin === self.location.origin)
+      if (existing) {
+        existing.postMessage(msg)
+        return existing.focus()
+      }
+      // No open page — encode data in URL so page reads it on load
+      const params = new URLSearchParams({ gmr_type: notificationType, gmr_title: title, gmr_body: body })
+      return self.clients.openWindow('/?' + params.toString())
+    })
+  )
 })
