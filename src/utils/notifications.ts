@@ -111,7 +111,16 @@ export async function sendFCMPush(token: string, title: string, body: string): P
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ message: { token, data: { title, body } } }),
+        body: JSON.stringify({
+            message: {
+              token,
+              data: { title, body },
+              android: { priority: 'high' },
+              webpush: {
+                headers: { Urgency: 'high', TTL: '86400' },
+              },
+            },
+          }),
       }
     )
     if (!res.ok) console.error('[FCM] sendFCMPush API error:', await res.text())

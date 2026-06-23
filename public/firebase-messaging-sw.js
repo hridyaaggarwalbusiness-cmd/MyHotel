@@ -28,6 +28,8 @@ messaging.onBackgroundMessage((payload) => {
   self.registration.showNotification(title || 'GM Resorts', {
     body,
     icon: '/favicon.svg',
+    vibrate: [200, 100, 200],
+    requireInteraction: true,
     data: { notificationType, title, body },
   })
 })
