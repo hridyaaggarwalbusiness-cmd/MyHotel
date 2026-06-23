@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import EditModeOverlay from '@/components/EditModeOverlay'
 import InquiryStatusBanner from '@/components/InquiryStatusBanner'
-import { useInquiryStatus, InquiryNotification } from '@/hooks/useInquiryStatus'
+import { useInquiryStatus, InquiryNotification, clearStoredNotification } from '@/hooks/useInquiryStatus'
 
 export default function MainLayout() {
   const statusNotification = useInquiryStatus()
@@ -15,7 +15,10 @@ export default function MainLayout() {
     if (statusNotification) setBanner(statusNotification)
   }, [statusNotification])
 
-  const dismiss = useCallback(() => setBanner(null), [])
+  const dismiss = useCallback(() => {
+    setBanner(null)
+    clearStoredNotification()
+  }, [])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
