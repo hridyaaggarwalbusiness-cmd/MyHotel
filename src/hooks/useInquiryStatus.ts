@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { doc, onSnapshot } from 'firebase/firestore'
-import { getMessaging, onMessage } from 'firebase/messaging'
+import { getMessaging, getToken, onMessage } from 'firebase/messaging'
 import { app, db } from '@/firebase/config'
+
+const VAPID_KEY = import.meta.env.VITE_FCM_VAPID_KEY as string | undefined
 
 const INQUIRY_KEY      = 'gmr_pending_inquiry_id'
 const NOTIFICATION_KEY = 'gmr_pending_notification'
@@ -88,23 +90,33 @@ export function useInquiryStatus(): InquiryNotification | null {
     () => loadFromUrlParams() || loadStoredNotification()
   )
 
-  // FCM foreground handler — page is open and visible
+  // FCM foreground handler — page is open and visible.
+  // Must call getToken() first to establish the FCM connection so onMessage fires.
   useEffect(() => {
-    try {
-      const messaging = getMessaging(app)
-      const unsub = onMessage(messaging, (payload) => {
-        const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
-        const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
-        const type: 'confirmed' | 'rejected' =
-          title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected'
-        const n: InquiryNotification = { title, body, type }
-        playNotificationSound()
-        showOsNotification(title, body)
-        storeNotification(n)
-        setNotification(n)
-      })
-      return unsub
-    } catch {}
+    if (!('serviceWorker' in navigator) || !VAPID_KEY) return
+    let unsub: (() => void) | undefined
+    const setup = async () => {
+      try {
+        const messaging = getMessaging(app)
+        const swReg = await navigator.serviceWorker.register('/firebase-messaging-sw.js').catch(() => null)
+        if (swReg && Notification.permission === 'granted') {
+          await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg }).catch(() => {})
+        }
+        unsub = onMessage(messaging, (payload) => {
+          const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
+          const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
+          const type: 'confirmed' | 'rejected' =
+            title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected'
+          const n: InquiryNotification = { title, body, type }
+          playNotificationSound()
+          showOsNotification(title, body)
+          storeNotification(n)
+          setNotification(n)
+        })
+      } catch {}
+    }
+    setup()
+    return () => { unsub?.() }
   }, [])
 
   // SW postMessage handler — covers background tab and notificationclick tap

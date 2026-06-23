@@ -138,7 +138,28 @@ export async function sendFCMPush(token: string, title: string, body: string): P
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ message: { token, data: { title, body } } }),
+        body: JSON.stringify({
+            message: {
+              token,
+              notification: { title, body },
+              data: {
+                title,
+                body,
+                notificationType: title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected',
+              },
+              android: {
+                priority: 'high',
+                notification: {
+                  notification_priority: 'PRIORITY_HIGH',
+                  default_sound: true,
+                  default_vibrate_timings: true,
+                },
+              },
+              webpush: {
+                headers: { Urgency: 'high', TTL: '86400' },
+              },
+            },
+          }),
       }
     )
     if (!res.ok) {
