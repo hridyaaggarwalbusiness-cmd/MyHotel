@@ -13,10 +13,26 @@ firebase.initializeApp({
   appId: '1:483275028756:web:667d5f213771337b57ea01',
 })
 
-// No onBackgroundMessage — letting Firebase SDK auto-display background notifications
-// via Android's high-importance FCM channel so heads-up banners appear.
-// The notificationclick handler below passes data to the page on tap.
-firebase.messaging()
+const messaging = firebase.messaging()
+
+messaging.onBackgroundMessage((payload) => {
+  const title = payload.data?.title ?? payload.notification?.title ?? 'GM Resorts'
+  const body  = payload.data?.body  ?? payload.notification?.body  ?? ''
+  const notificationType = payload.data?.notificationType ||
+    (title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected')
+
+  self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients => {
+    clients.forEach(c => c.postMessage({ type: 'INQUIRY_NOTIFICATION', notificationType, title, body }))
+  })
+
+  self.registration.showNotification(title || 'GM Resorts', {
+    body,
+    icon: '/favicon.svg',
+    vibrate: [200, 100, 200],
+    requireInteraction: true,
+    data: { notificationType, title, body },
+  })
+})
 
 // When user taps the notification, pass data to the page
 self.addEventListener('notificationclick', (event) => {
