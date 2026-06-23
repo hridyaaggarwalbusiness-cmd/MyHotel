@@ -137,10 +137,12 @@ export function useInquiryStatus(): InquiryNotification | null {
         const pending = await reg.getNotifications()
         const inquiry = pending.find(n => n.data?.notificationType)
         if (!inquiry) return
+        const iType = (inquiry.data?.notificationType as string) ||
+          (inquiry.title?.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected')
         const n: InquiryNotification = {
-          title: inquiry.title,
-          body: inquiry.body || inquiry.data?.body || '',
-          type: inquiry.data.notificationType as 'confirmed' | 'rejected',
+          title: inquiry.data?.title || inquiry.title || 'GM Resorts',
+          body:  inquiry.data?.body  || inquiry.body  || '',
+          type:  iType as 'confirmed' | 'rejected',
         }
         storeNotification(n)
         setNotification(n)

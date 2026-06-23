@@ -114,8 +114,21 @@ export async function sendFCMPush(token: string, title: string, body: string): P
         body: JSON.stringify({
             message: {
               token,
-              data: { title, body },
-              android: { priority: 'high' },
+              notification: { title, body },
+              data: {
+                title,
+                body,
+                notificationType: title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected',
+              },
+              android: {
+                priority: 'high',
+                notification: {
+                  channel_id: 'fcm_fallback_notification_channel',
+                  notification_priority: 'PRIORITY_HIGH',
+                  default_sound: true,
+                  default_vibrate_timings: true,
+                },
+              },
               webpush: {
                 headers: { Urgency: 'high', TTL: '86400' },
               },
