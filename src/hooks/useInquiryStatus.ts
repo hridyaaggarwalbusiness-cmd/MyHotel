@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { doc, onSnapshot } from 'firebase/firestore'
-import { db } from '@/firebase/config'
+import { getMessaging, onMessage } from 'firebase/messaging'
+import { app, db } from '@/firebase/config'
 
 const INQUIRY_KEY      = 'gmr_pending_inquiry_id'
 const NOTIFICATION_KEY = 'gmr_pending_notification'
@@ -17,6 +18,22 @@ export interface InquiryNotification {
   title: string
   body: string
   type: 'confirmed' | 'rejected'
+}
+
+function playNotificationSound(): void {
+  try {
+    const ctx = new AudioContext()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.frequency.value = 587
+    gain.gain.setValueAtTime(0.3, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6)
+    osc.start(ctx.currentTime)
+    osc.stop(ctx.currentTime + 0.6)
+    setTimeout(() => ctx.close(), 1000)
+  } catch {}
 }
 
 async function showOsNotification(title: string, body: string): Promise<void> {
@@ -71,7 +88,26 @@ export function useInquiryStatus(): InquiryNotification | null {
     () => loadFromUrlParams() || loadStoredNotification()
   )
 
-  // Listen for messages from the service worker (background FCM + notification tap)
+  // FCM foreground handler — page is open and visible
+  useEffect(() => {
+    try {
+      const messaging = getMessaging(app)
+      const unsub = onMessage(messaging, (payload) => {
+        const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
+        const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
+        const type: 'confirmed' | 'rejected' =
+          title.toLowerCase().includes('confirm') ? 'confirmed' : 'rejected'
+        const n: InquiryNotification = { title, body, type }
+        playNotificationSound()
+        showOsNotification(title, body)
+        storeNotification(n)
+        setNotification(n)
+      })
+      return unsub
+    } catch {}
+  }, [])
+
+  // SW postMessage handler — covers background tab and notificationclick tap
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
     const handler = (e: MessageEvent) => {
@@ -88,7 +124,36 @@ export function useInquiryStatus(): InquiryNotification | null {
     return () => navigator.serviceWorker.removeEventListener('message', handler)
   }, [])
 
-  // Also watch Firestore directly (covers laptop/desktop open-tab case)
+  // visibilitychange — when user returns to tab without tapping the notification.
+  // Mobile suspends tab JS so the SW postMessage above gets dropped on backgrounding;
+  // this recovers by reading the still-pending OS notification directly from the SW.
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return
+
+    const checkPending = async () => {
+      if (document.visibilityState !== 'visible') return
+      try {
+        const reg = await navigator.serviceWorker.ready
+        const pending = await reg.getNotifications()
+        const inquiry = pending.find(n => n.data?.notificationType)
+        if (!inquiry) return
+        const n: InquiryNotification = {
+          title: inquiry.title,
+          body: inquiry.body || inquiry.data?.body || '',
+          type: inquiry.data.notificationType as 'confirmed' | 'rejected',
+        }
+        storeNotification(n)
+        setNotification(n)
+        inquiry.close()
+      } catch {}
+    }
+
+    document.addEventListener('visibilitychange', checkPending)
+    checkPending()
+    return () => document.removeEventListener('visibilitychange', checkPending)
+  }, [])
+
+  // Firestore real-time listener — covers open-tab case on laptop/desktop
   useEffect(() => {
     let id: string | null = null
     try { id = localStorage.getItem(INQUIRY_KEY) } catch {}

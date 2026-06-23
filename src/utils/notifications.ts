@@ -1,4 +1,4 @@
-import { getMessaging, getToken, onMessage } from 'firebase/messaging'
+import { getMessaging, getToken } from 'firebase/messaging'
 import { doc, getDoc } from 'firebase/firestore'
 import { app, db } from '@/firebase/config'
 
@@ -93,11 +93,6 @@ export async function requestFCMToken(): Promise<string | null> {
     await navigator.serviceWorker.ready
     const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg })
     if (!token) { console.error('[FCM] getToken returned empty'); return null }
-    onMessage(messaging, (payload) => {
-      const title = payload.data?.['title'] ?? payload.notification?.title ?? 'GM Resorts'
-      const body  = payload.data?.['body']  ?? payload.notification?.body  ?? ''
-      new Notification(title || 'GM Resorts', { body, icon: '/favicon.svg' })
-    })
     return token
   } catch (e) {
     console.error('[FCM] requestFCMToken error:', e)
