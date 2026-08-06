@@ -24,6 +24,8 @@ index.html        Markup for every section (nav, hero, about, rooms, amenities,
                    dining, events/banquets, gallery, testimonials, location, booking, footer)
 css/style.css      Design tokens (CSS custom properties) + all component/section styles
 js/main.js         Nav, scroll reveal, carousel, lightbox, booking-form → WhatsApp handoff
+images/            Section photography (free-to-use stock photos, downloaded locally so the
+                   site has no runtime dependency on an external image host)
 ```
 
 ## Running locally
@@ -46,6 +48,10 @@ The following are placeholders and should be swapped for the real property's inf
   `wa.me` links) — also update `WHATSAPP_NUMBER` at the top of `js/main.js`.
 - Email address (`reservations@gmresorts.com`).
 - Street address in the footer and the Google Maps embed under **Location & Directions**.
-- Room pricing, guest review quotes, and gallery/section photography (currently sourced live
-  from Unsplash — swap in real property photography for production).
+- Room pricing and guest review quotes.
+- Section photography in `images/` — these are free-to-use stock photos (sourced from Unsplash,
+  hand-picked and verified per section: pool/hero, each room type, each dining venue, both
+  banquet halls, and the gallery) standing in for real property photography. Swap in actual
+  photos of the property for production; keep the same filenames or update the `src`/`href`
+  attributes in `index.html` to match.
 - Social links (Instagram/Facebook currently point to `#`).
