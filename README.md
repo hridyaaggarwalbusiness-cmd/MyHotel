@@ -1,6 +1,6 @@
-# GM Resorts
+# Auriga Resorts
 
-A luxury resort &amp; spa website for **GM Resorts**, built as a fast, dependency-free static
+A luxury resort &amp; spa website for **Auriga Resorts**, built as a fast, dependency-free static
 site (no build step required).
 
 Design language — a deep emerald &amp; gold palette on a warm cream background, paired with
@@ -46,7 +46,7 @@ The following are placeholders and should be swapped for the real property's inf
 
 - Phone / WhatsApp number (`+91 98765 43210`, appears in the header CTA, footer and the two
   `wa.me` links) — also update `WHATSAPP_NUMBER` at the top of `js/main.js`.
-- Email address (`reservations@gmresorts.com`).
+- Email address (`reservations@aurigaresorts.com`).
 - Street address in the footer and the Google Maps embed under **Location & Directions**.
 - Room pricing and guest review quotes.
 - Section photography in `images/` — these are free-to-use stock photos (sourced from Unsplash,

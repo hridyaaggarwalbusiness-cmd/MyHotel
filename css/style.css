@@ -1,5 +1,5 @@
 /* =========================================================
-   GM Resorts — Design tokens
+   Auriga Resorts — Design tokens
    ========================================================= */
 :root {
   --emerald-deep: 158 68% 8%;
@@ -152,9 +152,10 @@ p { margin: 0 0 1rem; }
 }
 .nav-inner {
   display: flex; align-items: center; justify-content: space-between;
+  gap: 1.5rem;
   padding-block: .9rem;
 }
-.brand { display: flex; align-items: center; gap: .6rem; }
+.brand { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
 .brand-mark {
   font-family: var(--font-display);
   font-size: 1.7rem; font-weight: 700;
@@ -165,8 +166,9 @@ p { margin: 0 0 1rem; }
 }
 .brand-text {
   font-family: var(--font-display);
-  font-size: 1.25rem; letter-spacing: .18em; font-weight: 600;
+  font-size: 1.15rem; letter-spacing: .12em; font-weight: 600;
   color: #fff;
+  white-space: nowrap;
 }
 .site-header:not(.is-scrolled) .brand-text { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
 

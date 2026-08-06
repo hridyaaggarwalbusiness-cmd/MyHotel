@@ -161,7 +161,7 @@
         return;
       }
       const lines = [
-        `Hi GM Resorts, I'd like to check availability:`,
+        `Hi Auriga Resorts, I'd like to check availability:`,
         `Name: ${data.get('guestName')}`,
         `Phone: ${data.get('guestPhone')}`,
         `Check-in: ${checkin || '—'}`,
@@ -190,7 +190,7 @@
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      showToast('Thanks for subscribing to GM Resorts updates!');
+      showToast('Thanks for subscribing to Auriga Resorts updates!');
       newsletterForm.reset();
     });
   }
