@@ -19,7 +19,8 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d3b2e'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23c9973f' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
-<link rel="stylesheet" href="css/style.css?v=rooms1">
+<link rel="stylesheet" href="css/style.css?v=venues1">
+<link rel="stylesheet" href="css/venues.css">
 </head>
 <body>
 
@@ -238,7 +239,7 @@
             <h3>The Pavilion</h3>
             <p>Our signature fine-dine restaurant. Savour a curated menu of regional and global
               cuisine prepared with the finest ingredients, seating up to 80 guests.</p>
-            <a href="#booking" class="link-arrow">Reserve a Table →</a>
+            <button type="button" class="link-arrow" data-open="table" aria-haspopup="dialog">Reserve a Table →</button>
           </div>
         </article>
 
@@ -262,8 +263,8 @@
       </div>
 
       <div class="dining-cta reveal">
-        <a href="#" class="btn btn-outline btn-sm">Explore Our Menu</a>
-        <a href="#booking" class="btn btn-gold btn-sm">Reserve a Table</a>
+        <button type="button" class="btn btn-outline btn-sm" data-open="menu" aria-haspopup="dialog">Explore Our Menu</button>
+        <button type="button" class="btn btn-gold btn-sm" data-open="table" aria-haspopup="dialog">Reserve a Table</button>
       </div>
     </div>
   </section>
@@ -282,20 +283,20 @@
         <article class="event-card reveal">
           <img src="images/event-ballroom.jpg" alt="Grand Ballroom interior" loading="lazy">
           <div class="event-overlay">
-            <h3>The Grand Ballroom</h3>
+            <h3><button type="button" data-open="event" data-hall="The Grand Ballroom" aria-haspopup="dialog">The Grand Ballroom ↗</button></h3>
             <p>Up to 400 guests · Weddings &amp; Large Celebrations</p>
           </div>
         </article>
         <article class="event-card reveal">
           <img src="images/event-terrace.jpg" alt="The Terrace Hall event space" loading="lazy">
           <div class="event-overlay">
-            <h3>The Terrace Hall</h3>
+            <h3><button type="button" data-open="event" data-hall="The Terrace Hall" aria-haspopup="dialog">The Terrace Hall ↗</button></h3>
             <p>Up to 150 guests · Conferences &amp; Intimate Gatherings</p>
           </div>
         </article>
       </div>
       <div class="text-center reveal">
-        <a href="#contact" class="btn btn-gold">Enquire for Your Event</a>
+        <button type="button" class="btn btn-gold" data-open="event" aria-haspopup="dialog">Enquire for Your Event</button>
       </div>
     </div>
   </section>
@@ -552,6 +553,109 @@
   </div>
 </dialog>
 
+<dialog id="menuDialog" class="venue" aria-labelledby="menuTitle">
+  <header class="stay-header">
+    <h2 id="menuTitle">The Pavilion</h2>
+    <button type="button" aria-label="Close" autofocus>×</button>
+  </header>
+  <div class="book-options">
+    <span>Sample menu · Prices in ₹</span>
+    <label><input type="checkbox"> Vegetarian only</label>
+  </div>
+  <div class="stage"><div class="book"></div></div>
+  <div class="book-controls">
+    <button class="previous" aria-label="Previous page">←</button>
+    <span class="folio" aria-live="polite"></span>
+    <button class="next" aria-label="Next page">→</button>
+  </div>
+  <div class="menu-foot">
+    <small>Please check ingredients with the restaurant if you have allergies.</small>
+    <button type="button" data-open="table" aria-haspopup="dialog" class="btn btn-gold btn-sm">Reserve a Table</button>
+  </div>
+</dialog>
+<dialog id="tableDialog" class="venue" aria-labelledby="tableTitle">
+  <header class="stay-header">
+    <h2 id="tableTitle">Reserve a table</h2>
+    <button type="button" aria-label="Close" autofocus>×</button>
+  </header>
+  <div class="venue-grid">
+    <aside>
+      <img alt="">
+      <div>
+        <p class="eyebrow"></p>
+        <h3></h3>
+        <p class="venue-info"></p>
+      </div>
+    </aside>
+    <form method="dialog" autocomplete="off">
+      <label class="field"><span>Restaurant</span><select name="venue"><option>The Pavilion</option><option>Poolside Grill</option></select></label>
+      <div class="form-row">
+        <label class="field"><span>Preferred date</span><input type="date" name="date" required></label>
+        <label class="field"><span>Start time (IST)</span><input type="time" name="time" required></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>Occasion</span><select name="occasion"><option>Casual dining</option><option>Birthday</option><option>Anniversary</option><option>Family gathering</option><option>Business meal</option><option>Other</option></select></label>
+        <label class="field"><span>Guests</span><input type="number" name="guests" min="1" value="2" required></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>Full name</span><input type="text" name="guest" placeholder="Your name" required maxlength="90"></label>
+        <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="+91 00000 00000" required maxlength="22"></label>
+      </div>
+      <label class="field"><span>Special requests (optional)</span><textarea name="notes" rows="2" placeholder="Seating preferences or dietary needs" maxlength="600"></textarea></label>
+      <button class="btn btn-gold btn-block" type="submit">Request a table</button>
+      <p class="form-note">Demo only · No details are sent or saved.</p>
+    </form>
+    <div class="venue-success" role="status" tabindex="-1" hidden>
+      <p class="eyebrow">✓ Demo complete</p>
+      <h3>Table request submitted</h3>
+      <p></p>
+      <small>No booking was made. Your details were neither sent nor saved.</small>
+      <button type="button" class="btn btn-outline btn-sm">Start again</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="eventDialog" class="venue" aria-labelledby="eventTitle">
+  <header class="stay-header">
+    <h2 id="eventTitle">Plan your event</h2>
+    <button type="button" aria-label="Close" autofocus>×</button>
+  </header>
+  <div class="venue-grid">
+    <aside>
+      <img alt="">
+      <div>
+        <p class="eyebrow"></p>
+        <h3></h3>
+        <p class="venue-info"></p>
+      </div>
+    </aside>
+    <form method="dialog" autocomplete="off">
+      <label class="field"><span>Banquet hall</span><select name="venue"><option>The Grand Ballroom</option><option>The Terrace Hall</option></select></label>
+      <div class="form-row">
+        <label class="field"><span>Preferred date</span><input type="date" name="date" required></label>
+        <label class="field"><span>Start time (IST)</span><input type="time" name="time" required></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>Event type</span><select name="occasion"><option>Wedding</option><option>Reception</option><option>Birthday</option><option>Anniversary</option><option>Conference</option><option>Other</option></select></label>
+        <label class="field"><span>Guests</span><input type="number" name="guests" min="1" value="100" required></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span>Full name</span><input type="text" name="guest" placeholder="Your name" required maxlength="90"></label>
+        <label class="field"><span>Phone</span><input type="tel" name="phone" placeholder="+91 00000 00000" required maxlength="22"></label>
+      </div>
+      <label class="field"><span>Special requests (optional)</span><textarea name="notes" rows="2" placeholder="Seating layout, catering or décor preferences" maxlength="600"></textarea></label>
+      <button class="btn btn-gold btn-block" type="submit">Send event enquiry</button>
+      <p class="form-note">Demo only · No details are sent or saved.</p>
+    </form>
+    <div class="venue-success" role="status" tabindex="-1" hidden>
+      <p class="eyebrow">✓ Demo complete</p>
+      <h3>Event enquiry submitted</h3>
+      <p></p>
+      <small>No booking was made. Your details were neither sent nor saved.</small>
+      <button type="button" class="btn btn-outline btn-sm">Start again</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- Floating actions -->
 <button class="fab fab-top" id="backToTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -559,6 +663,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="js/main.js?v=rooms1"></script>
+<script src="js/main.js?v=venues1"></script>
+<script src="js/venues.js"></script>
 </body>
 </html>
