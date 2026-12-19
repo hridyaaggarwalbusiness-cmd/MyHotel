@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const WHATSAPP_NUMBER = '919876543210';
 
   /* ---------- Footer year ---------- */
   const yearEl = document.getElementById('year');
@@ -148,42 +147,121 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3200);
   }
 
-  /* ---------- Booking form -> WhatsApp handoff ---------- */
-  const bookingForm = document.getElementById('bookingForm');
-  if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(bookingForm);
-      const checkin = data.get('checkin');
-      const checkout = data.get('checkout');
-      if (checkin && checkout && checkout <= checkin) {
-        showToast('Check-out date must be after check-in date.');
-        return;
-      }
-      const lines = [
-        `Hi Auriga Resorts, I'd like to check availability:`,
-        `Name: ${data.get('guestName')}`,
-        `Phone: ${data.get('guestPhone')}`,
-        `Check-in: ${checkin || '—'}`,
-        `Check-out: ${checkout || '—'}`,
-        `Guests: ${data.get('guests')}`,
-        `Room Type: ${data.get('roomType')}`,
-      ];
-      const message = encodeURIComponent(lines.join('\n'));
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank', 'noopener');
-      showToast('Opening WhatsApp with your enquiry…');
+  // This demo deliberately makes no request and writes no guest data to storage.
+  function setupEnquiry(form) {
+    const { checkin, checkout, guestPhone, guestName, roomType } = form.elements;
+    const result = form.querySelector('.enquiry-result');
+    const day = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Kolkata'});
+    function limitDates() {
+      checkin.min = day.format(new Date());
+      const next = new Date((checkin.value || checkin.min) + 'T00:00:00Z');
+      next.setUTCDate(next.getUTCDate() + 1);
+      checkout.min = next.toISOString().slice(0, 10);
+      if (checkout.value < checkout.min) checkout.value = '';
+    }
+    limitDates();
+    checkin.addEventListener('change', limitDates);
+    form.addEventListener('input', e => {
+      e.target.setCustomValidity('');
+      result.hidden = true;
     });
-
-    // Prevent picking a check-out date before check-in
-    const checkinInput = document.getElementById('checkin');
-    const checkoutInput = document.getElementById('checkout');
-    const today = new Date().toISOString().split('T')[0];
-    checkinInput.min = today;
-    checkoutInput.min = today;
-    checkinInput.addEventListener('change', () => {
-      checkoutInput.min = checkinInput.value;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      limitDates();
+      const digits = guestPhone.value.replace(/\D/g, '');
+      guestPhone.setCustomValidity(digits.length >= 7 && digits.length <= 15 ? '' : 'Enter a valid phone number.');
+      guestName.setCustomValidity(guestName.value.trim() ? '' : 'Enter your name.');
+      if (!form.reportValidity()) return;
+      const room = roomType.value;
+      const dates = [checkin, checkout].map(input =>
+        input.valueAsDate.toLocaleDateString('en-GB', {dateStyle:'medium', timeZone:'UTC'}));
+      form.reset();
+      roomType.value = room;
+      limitDates();
+      result.textContent = '✓ Enquiry sent (demo) · ' + room + ' · ' + dates.join(' – ') +
+        '. No reservation was made or details shared.';
+      result.hidden = false;
+      result.focus();
     });
   }
+
+  const booking = document.getElementById('bookingForm');
+  const dialog = document.getElementById('roomDialog');
+  const panel = dialog.querySelector('.stay-booking');
+  const enquiry = booking.cloneNode(true);
+  enquiry.removeAttribute('id');
+  enquiry.querySelectorAll('[id]').forEach(input => {
+    enquiry.querySelector('label[for="' + input.id + '"]').htmlFor = 'stay-' + input.id;
+    input.id = 'stay-' + input.id;
+  });
+  enquiry.elements.roomType.closest('.field').hidden = true;
+  panel.append(enquiry);
+  setupEnquiry(booking);
+  setupEnquiry(enquiry);
+
+  // Additional illustrative photography from Pexels, named by photo ID.
+  const stays = {
+    'Deluxe Room': [271639, 1454804, 'A garden view and a plush king bed make this a restful base for a short break. Start the day slowly with a book by the window, or use the complimentary Wi-Fi to catch up before heading out.'],
+    'Premier Suite': [271624, 6585755, 'Settle in for a longer weekend. A separate sitting area gives you space for morning tea or a quiet conversation while the sleeping area stays private. End the evening with a long soak in the tub.'],
+    'Executive Suite': [6585757, 6316062, 'Step onto your private balcony for a quiet start to the day. With 620 square feet to spread out and lounge access included, this suite suits longer visits that mix work with time to unwind.'],
+    'Presidential Villa': [6585751, 6585742, 'Gather around the private dining table for a celebration at your own pace. The spacious villa gives you room to host a meal and retreat afterwards, with butler service to help arrange the details.']
+  };
+  const gallery = dialog.querySelector('.stay-gallery');
+  const photo = gallery.querySelector('img');
+  const thumbs = dialog.querySelector('.stay-thumbs');
+  let current = 0;
+  function showPhoto(index) {
+    const items = [...thumbs.children];
+    current = (index + items.length) % items.length;
+    items.forEach((item, i) => item.setAttribute('aria-pressed', i === current));
+    const selected = items[current];
+    photo.src = selected.firstChild.src;
+    photo.alt = selected.getAttribute('aria-label');
+    gallery.querySelector('span').textContent = (current + 1) + ' / ' + items.length;
+  }
+  gallery.querySelectorAll('button').forEach((button, i) =>
+    button.onclick = () => showPhoto(current + (i ? 1 : -1)));
+  dialog.addEventListener('keydown', e => {
+    if (e.target.closest('form')) return;
+    if (e.key === 'ArrowRight') showPhoto(current + 1);
+    if (e.key === 'ArrowLeft') showPhoto(current - 1);
+  });
+  dialog.querySelector('.stay-header button').onclick = () => dialog.close();
+  dialog.onclick = e => {
+    if (e.target === dialog) dialog.close();
+  };
+  dialog.onclose = () => {
+    enquiry.reset();
+    enquiry.querySelector('.enquiry-result').hidden = true;
+    enquiry.querySelectorAll('input').forEach(input => input.setCustomValidity(''));
+    enquiry.elements.checkin.dispatchEvent(new Event('change'));
+  };
+  document.querySelectorAll('.room-card').forEach(card => {
+    const title = card.querySelector('h3').textContent;
+    const [interior, bathroom, description] = stays[title];
+    card.onclick = () => {
+      dialog.querySelector('h2').textContent = title;
+      enquiry.elements.roomType.value = title;
+      panel.querySelector('.room-foot').replaceChildren(panel.querySelector('h3'), card.querySelector('.room-foot div').cloneNode(true));
+      const copy = document.createElement('p');
+      copy.textContent = description;
+      dialog.querySelector('.stay-copy').replaceChildren(card.querySelector('ul').cloneNode(true), copy);
+      thumbs.replaceChildren();
+      [card.querySelector('img').src, 'images/' + interior + '.jpg', 'images/' + bathroom + '.jpg'].forEach((src, i) => {
+        const thumb = document.createElement('button');
+        thumb.setAttribute('aria-label', title + [' overview', ' interior detail', ' bathroom'][i]);
+        const image = new Image();
+        image.alt = '';
+        image.src = src;
+        thumb.append(image);
+        thumb.onclick = () => showPhoto(i);
+        thumbs.append(thumb);
+      });
+      showPhoto(0);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    };
+  });
 
   /* ---------- Newsletter (front-end only demo) ---------- */
   const newsletterForm = document.getElementById('newsletterForm');
