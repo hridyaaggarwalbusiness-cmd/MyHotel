@@ -1,7 +1,7 @@
 {
-  "name": "gm-resorts-admin",
+  "name": "auriga-resorts",
   "version": "1.0.0",
-  "description": "GM Resorts Admin Panel",
+  "description": "Auriga Resorts",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -28,3 +28,4 @@
     "vite": "^5.4.21"
   }
 }
+

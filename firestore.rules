@@ -1,36 +1,61 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    function isAdmin() {
-      return request.auth != null;
-    }
-    match /inquiries/{id} {
-      allow create: if true;
-      allow read, update, delete: if isAdmin();
-    }
-    match /contact_messages/{id} {
-      allow create: if true;
-      allow read, update, delete: if isAdmin();
-    }
-    match /rooms/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /gallery/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /hotelInfo/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /siteImages/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-    match /adminConfig/{id} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
+ match /databases/{db}/documents {
+  function signed(){ return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'; }
+  function role(){ return get(/databases/$(db)/documents/aurigaStaff/$(request.auth.uid)).data.role; }
+  function staff(){ return signed() && get(/databases/$(db)/documents/aurigaStaff/$(request.auth.uid)).data.status == 'Active'; }
+  function manager(){ return staff() && role() in ['Owner','Manager']; }
+  function desk(){ return staff() && role() in ['Owner','Manager','Reception']; }
+  function validInquiry(){
+    let d=request.resource.data;
+    return d.keys().hasOnly(['fullName','mobileNumber','email','checkInDate','checkOutDate','numberOfGuests','roomCategory','specialRequests','fcmToken','inquiryNumber','status','createdAt','updatedAt'])
+      && d.fullName is string && d.fullName.size()<=240 && d.mobileNumber is string
+      && d.checkInDate is string && d.checkOutDate is string && d.roomCategory is string
+      && (d.numberOfGuests is number && d.numberOfGuests>0 || d.numberOfGuests is string && d.numberOfGuests.matches('[1-9][0-9]*')) && d.status=='pending'
+      && d.get('email','') is string && d.get('specialRequests','') is string
+      && d.get('inquiryNumber','') is string && d.createdAt==request.time;
   }
+  function validMessage(){
+    let d=request.resource.data;
+    return d.keys().hasOnly(['name','phone','email','subject','message','createdAt','status'])
+      && d.name is string && d.name.size()<=240 && d.get('phone','') is string
+      && d.email is string && d.subject is string && d.message is string
+      && d.status=='unread' && d.createdAt==request.time;
+  }
+  function validAudit(){
+    let data=request.resource.data;
+    return data.keys().hasOnly(['action','record','actor','at']) && data.actor==request.auth.uid && data.at==request.time && data.action is string && data.record is string;
+  }
+  match /aurigaStaff/{uid} {
+   allow get: if signed() && (uid==request.auth.uid || staff() && role()=='Owner');
+   allow list: if staff() && role()=='Owner';
+   allow create,update: if staff() && role()=='Owner' && uid!=request.auth.uid
+      && request.resource.data.role in ['Manager','Reception','Housekeeping']
+      && request.resource.data.status in ['Active','Suspended']
+      && request.resource.data.uid==uid;
+  }
+  match /audit/{id} { allow read: if manager(); allow create: if staff() && validAudit(); }
+  match /{kind}/{id} {
+    allow read: if kind in ['rooms','gallery','hotelInfo','siteImages'];
+    allow write: if kind in ['rooms','gallery','hotelInfo','siteImages'] && manager();
+    allow create: if kind=='inquiries' && (desk() || validInquiry());
+    allow create: if kind=='contact_messages' && (desk() || validMessage());
+    allow read,update: if kind in ['inquiries','contact_messages'] && desk();
+    allow read,create,update: if kind in ['guests','dining','events','reservations','conversionLocks'] && desk();
+    allow read,create,update: if kind=='rates' && manager();
+    allow read: if kind=='rates' && desk();
+    allow read,create,update: if kind=='tasks' && staff();
+    allow read,create,update: if kind=='supplies' && staff() && role()!='Reception';
+    allow read: if kind=='inventory' && staff();
+    allow create: if kind=='inventory' && manager();
+    allow update: if kind=='inventory' && staff() && (manager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','assigned','notes','updatedAt','_rev']));
+    allow read,create,update: if kind=='menu' && manager();
+    allow read,create,update: if kind=='calendarLocks' && desk();
+    allow get: if kind=='calendarLocks' && staff() && id.matches('unit-.*');
+    allow read,write: if kind=='roomNumbers' && manager();
+    allow read: if kind=='ledger' && desk();
+    allow create: if kind=='ledger' && desk() && request.resource.data.amount is number && request.resource.data.amount>0 && request.resource.data.type in ['Payment','Charge','Refund'];
+  }
+  match /adminConfig/{id} {allow read,write: if manager();}
+ }
 }
